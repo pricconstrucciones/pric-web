@@ -1256,7 +1256,8 @@
      APLICACIONES — fuente única de datos de la sección, del selector
      "Tipo de proyecto" del formulario y de los links del footer.
      Para sumar una industria: agregar un objeto con la misma forma.
-       image:     {src, alt} o null (muestra un panel gráfico hasta tener foto)
+       image:     {src, alt, position?} o null (muestra un panel gráfico hasta tener foto);
+                  position es un object-position opcional para encuadrar el recorte
        href:      landing propia de la aplicación; si es null, el CTA sigue por WhatsApp
        scales:    escalas de referencia (opcional)
        highlight: idea comercial destacada (opcional)
@@ -1279,7 +1280,7 @@
       cta: 'Explorar proyectos gastronómicos',
       href: null,
       waMessage: 'Hola PRIC HOUSE, quiero explorar una solución modular para una cafetería o un espacio gastronómico.',
-      image: { src: '/imagenes/aplicaciones/gastronomia-salon.jpg', alt: 'Salón gastronómico modular vidriado con terraza iluminada al anochecer' }
+      image: { src: '/imagenes/aplicaciones/gastronomia-cafeteria-modular.webp', alt: 'Cafetería modular PRIC HOUSE con revestimiento símil madera, iluminación cálida y mesas exteriores al atardecer' }
     },
     {
       id: 'deportes',
@@ -1297,7 +1298,7 @@
       cta: 'Explorar proyectos deportivos',
       href: null,
       waMessage: 'Hola PRIC HOUSE, quiero explorar una solución modular para un complejo deportivo.',
-      image: null // TODO: reemplazar por foto/render real de un complejo deportivo con módulos PRIC HOUSE
+      image: { src: '/imagenes/aplicaciones/deportes-cafeteria-padel.webp', alt: 'Módulo PRIC HOUSE con cafetería y deck exterior junto a canchas de pádel', position: '80% 50%' }
     },
     {
       id: 'turismo',
@@ -1429,7 +1430,7 @@
   function renderAplicacion(app, i){
     const num = pad(i + 1);
     const media = app.image
-      ? `<div class="media-frame"><img src="${esc(app.image.src)}" alt="${esc(app.image.alt)}" loading="lazy" decoding="async" /></div>`
+      ? `<div class="media-frame"><img src="${esc(app.image.src)}" alt="${esc(app.image.alt)}"${app.image.position ? ` style="object-position:${esc(app.image.position)}"` : ''} loading="lazy" decoding="async" /></div>`
       : `<div class="media-frame app-ph" aria-hidden="true"><span class="app-ph-label">${esc(app.sector)}</span></div>`;
     const cta = app.href
       ? `<a href="${esc(app.href)}" class="btn-secondary">${esc(app.cta)} ${ARROW}</a>`
