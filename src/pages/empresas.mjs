@@ -47,17 +47,6 @@ function familyPanel(f) {
   </div>`;
 }
 
-const respaldo = () => `<section class="respaldo-band" id="respaldo">
-  <div class="wrap respaldo-band-grid">
-    <p class="big"><b>+20</b><span>años de trayectoria de PRIC Construcciones</span></p>
-    <div>
-      ${h.head2('Una solución modular con respaldo constructor.')}
-      <p>PRIC Construcciones, la empresa detrás de PRIC HOUSE, lleva más de dos décadas ejecutando proyectos para clientes corporativos.</p>
-      ${h.link('https://www.pricconstrucciones.com.ar/works.html', 'Obras de PRIC Construcciones', 'target="_blank" rel="noopener noreferrer"')}
-    </div>
-  </div>
-</section>`;
-
 const form = (formId, preset, title, waMsg) => h.contactSection({
   id: 'cotizar', title, waMsg,
   text: 'Con los datos principales definimos configuración, logística y alcance.',
@@ -68,7 +57,9 @@ const form = (formId, preset, title, waMsg) => h.contactSection({
 export function empresasPage() {
   const body = `
 ${h.heroPage({
-    title: 'Arquitectura modular para tu proyecto.',
+    meta: 'Emprendimientos y empresas',
+    title: 'Arquitectura modular para <span class="accent">tu proyecto</span>.',
+    attrs: ['Planificación', 'Traslado', 'Instalación', 'Proyectos a medida'],
     sub: 'Planificamos, trasladamos e instalamos espacios para empresas, inversores y desarrolladores en todo el país.',
     ctas: h.btn('#configuraciones', 'Ver configuraciones'),
     img: { src: '/imagenes/hero/imagen-hero-4-desktop.webp', alt: '', w: 1672, h: 941 },
@@ -76,27 +67,27 @@ ${h.heroPage({
 
 <section class="lines" id="configuraciones">
   <div class="wrap">
-    <header class="section-intro">${h.head2('¿Qué tipo de espacio necesitás?')}<p>Dos líneas que pueden combinarse dentro de un mismo proyecto.</p></header>
-    <div class="lines-grid">${FAMILIES.map((f) => `<article class="line-card">
+    <header class="section-intro reveal">${h.head2('¿Qué tipo de <span class="accent">espacio</span> necesitás?', 'Configuraciones')}<p>Dos líneas que pueden combinarse dentro de un mismo proyecto.</p></header>
+    <div class="lines-grid reveal delay-1">${FAMILIES.map((f) => `<article class="line-card on-dark">
       <div class="media-frame">${h.image(f.img, { sizes: '(max-width:860px) 100vw, 50vw', pos: f.img.pos })}</div>
-      <h3>${f.title}</h3><p>${f.uses}</p>
-      <div class="line-card-foot"><span class="from">Desde <b>${usd(minPrice(f.models))}</b></span><button type="button" class="btn-line-dark" data-toggle="${f.id}" aria-controls="${f.id}" aria-expanded="false">Ver configuraciones</button></div>
+      <div class="line-card-body"><span class="vp-line"></span><h3>${f.title}</h3><p>${f.uses}</p>
+      <div class="line-card-foot"><span class="from">Desde <b>${usd(minPrice(f.models))}</b></span><button type="button" class="btn-pill" data-toggle="${f.id}" aria-controls="${f.id}" aria-expanded="false">Ver configuraciones</button></div></div>
     </article>`).join('')}</div>
   </div>
   ${FAMILIES.map(familyPanel).join('')}
 </section>
 
-<section class="apps" id="aplicaciones">
+<section class="apps on-dark" id="aplicaciones">
   <div class="wrap">
-    <header class="section-intro">${h.head2('Un sistema, muchas formas de usarlo.')}<p>Renders ilustrativos de aplicaciones posibles.</p></header>
+    <header class="section-intro reveal">${h.head2('Un sistema, <span class="accent">muchas formas</span> de usarlo.', 'Aplicaciones ilustrativas')}<p>Renders ilustrativos de aplicaciones posibles.</p></header>
     <div class="apps-grid">${APPLICATIONS.map(([n, d, href, i, size]) => `<a class="app${size ? ' app--' + size : ''}" href="${href}"${n === 'Proyectos a medida' ? ' id="a-medida"' : ''}>
       ${h.image(i, { sizes: '(max-width:760px) 100vw, 50vw', pos: i.pos })}
       <span class="app-text"><b>${n}</b><span>${d}</span></span></a>`).join('')}</div>
   </div>
 </section>
 
-${h.timeline([['Relevamiento', 'Ubicación, uso, capacidad y necesidades.'], ['Configuración', 'Unidades, distribución y alcance.'], ['Logística', 'Accesos, transporte y cronograma.'], ['Instalación', 'Montaje y puesta en funcionamiento coordinada.']], 'De la primera conversación a la puesta en marcha.')}
-${respaldo()}
+${h.timeline([['Relevamiento', 'Ubicación, uso, capacidad y necesidades.'], ['Configuración', 'Unidades, distribución y alcance.'], ['Logística', 'Accesos, transporte y cronograma.'], ['Instalación', 'Montaje y puesta en funcionamiento coordinada.']], 'De la primera conversación a la <span class="accent-ink">puesta en marcha</span>.')}
+${h.respaldo()}
 ${h.marquee()}
 ${h.faqBlock(FAQ_EMPRESAS)}
 ${form('empresas_propuesta', {}, 'Contanos tu proyecto.', 'Hola PRIC HOUSE, quiero conversar sobre una solución modular para mi empresa.')}`;
@@ -154,11 +145,11 @@ export function rubroPage(r) {
     </article>`;
   };
   const body = `
-${h.heroPage({ cls: `hero-x--${r.slug}`, title: r.h1.replace(/<[^>]+>/g, ''), sub: r.sub, img: r.hero, ctas: h.btn('#cotizar', 'Pedir una propuesta'), note: 'Render ilustrativo.' })}
+${h.heroPage({ cls: `hero--${r.slug}`, meta: r.name, title: r.h1, sub: r.sub, img: r.hero, ctas: h.btn('#cotizar', 'Pedir una propuesta'), note: 'Render ilustrativo.' })}
 ${LAYOUTS[r.layout](r)}
 
-<section class="starts" id="configuraciones"><div class="wrap">
-  <header class="section-intro">${h.head2('Configuraciones para empezar.')}<p>${PRICE_NOTE}</p></header>
+<section class="starts on-dark" id="configuraciones"><div class="wrap">
+  <header class="section-intro reveal">${h.head2('Configuraciones <span class="accent">para empezar</span>.', 'Modelos y precios')}<p>${PRICE_NOTE}</p></header>
   <div class="starts-grid">${products.map(card).join('')}</div>
   <p class="section-links">${h.link('/empresas/#configuraciones', 'Ver todas las configuraciones')}</p>
 </div></section>

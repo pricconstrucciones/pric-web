@@ -10,6 +10,7 @@ Sitio de PRIC HOUSE (https://prichouse.com/). Estático en Cloudflare Pages, con
 | Contacto, navegación, opciones de formularios | `src/data/site.mjs` |
 | Preguntas frecuentes | `src/data/faq.mjs` |
 | Rubros de empresas | `src/data/rubros.mjs` |
+| Portada institucional (marcado original) | `src/content/home.html` |
 | Páginas | `src/pages/`, plantillas en `src/lib/html.mjs` |
 | Política de privacidad | `src/content/privacidad.html` |
 | Estilos y scripts | `assets/css/`, `assets/js/`, `js/analytics.js` |

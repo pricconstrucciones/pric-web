@@ -59,6 +59,60 @@
     w.matchMedia('(min-width: 1200px)').addEventListener('change', function (e) { if (e.matches && menu.classList.contains('open')) set(false); });
   })();
 
+  /* ---------- aparición al desplazarse (animación original) ---------- */
+  (function () {
+    var items = $$('.reveal');
+    if (!('IntersectionObserver' in w)) return items.forEach(function (n) { n.classList.add('in'); });
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); } });
+    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (n) { ro.observe(n); });
+  })();
+
+  /* ---------- portada: fondos rotativos originales ---------- */
+  (function () {
+    var layers = [$('#heroBgA'), $('#heroBgB')];
+    if (!layers[0] || !layers[1]) return;
+    var size = w.matchMedia('(max-width: 1200px)').matches ? 'mobile' : 'desktop';
+    var images = [1, 2, 3, 4, 5, 6].map(function (n) { return '/imagenes/hero/imagen-hero-' + n + '-' + size + '.webp'; });
+    var moves = [['scale(1.02)', 'scale(1.06)'], ['scale(1.06)', 'scale(1.025)'], ['scale(1.02) translateX(-0.4%)', 'scale(1.06) translateX(0.4%)'], ['scale(1.03) translateX(0.3%)', 'scale(1.065) translateX(-0.3%)']];
+    var active = 0, step = 0, index = 0;
+    function load(src) {
+      return new Promise(function (resolve) { var i = new Image(); i.onload = function () { resolve(src); }; i.onerror = function () { resolve(null); }; i.src = src; });
+    }
+    function show(src, first) {
+      var layer = layers[active], other = layers[1 - active], move = moves[step++ % moves.length];
+      layer.classList.toggle('is-first', !!first);
+      layer.classList.remove('is-animating');
+      layer.style.transition = 'none';
+      layer.style.backgroundImage = "url('" + src + "')";
+      layer.style.transform = move[0];
+      void layer.offsetHeight;
+      layer.style.transition = '';
+      layer.classList.add('is-animating', 'is-visible');
+      requestAnimationFrame(function () { layer.style.transform = move[1]; });
+      other.classList.remove('is-visible');
+      active = 1 - active;
+    }
+    load(images[0]).then(function (src) { if (src) show(src, true); });
+    if (reduced) return;
+    var busy = false;
+    setInterval(function () {
+      if (busy || d.visibilityState !== 'visible') return;
+      busy = true;
+      index = (index + 1) % images.length;
+      load(images[index]).then(function (src) { if (src) show(src); busy = false; });
+    }, 7000);
+  })();
+
+  /* Carrusel de clientes: se detiene al pasar sobre un logo. */
+  $$('.marquee-track').forEach(function (t) {
+    $$('.cliente-item', t).forEach(function (i) {
+      i.addEventListener('pointerenter', function () { t.style.animationPlayState = 'paused'; });
+      i.addEventListener('pointerleave', function () { t.style.animationPlayState = 'running'; });
+    });
+  });
+
   /* El acceso flotante se esconde mientras hay un formulario o el pie a la vista, para no taparlos. */
   if ('IntersectionObserver' in w) {
     var seen = new Set();
@@ -66,7 +120,7 @@
       entries.forEach(function (en) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
       d.body.classList.toggle('fab-hidden', seen.size > 0);
     }, { rootMargin: '0px 0px -80px 0px' });
-    $$('[data-lead-form], footer, .config-panel, .product-info, .line-info').forEach(function (n) { io.observe(n); });
+    $$('[data-lead-form], footer, .hero-attrs, .config-panel, .product-info, .line-info').forEach(function (n) { io.observe(n); });
   }
 
   /* ---------- selector de configuración: superficie, versión y galería ---------- */
@@ -333,7 +387,7 @@
   });
 
   /* Enlaces a secciones de la versión anterior (marcadores y anuncios ya publicados). */
-  var OLD_ANCHORS = { experiencia: 'soluciones', 'aplicaciones-home': 'soluciones', 'quienes-somos': 'nosotros', 'como-funciona': 'proceso', 'como-trabajamos': 'proceso', 'facilidad-de-pago': 'faq', enfoque: 'aplicaciones', contacto: 'cotizar' };
+  var OLD_ANCHORS = { 'quienes-somos': 'nosotros', 'como-funciona': 'proceso', 'como-trabajamos': 'proceso', 'facilidad-de-pago': 'faq', enfoque: 'aplicaciones', contacto: 'cotizar' };
   var oldHash = location.hash.slice(1);
   if (Object.prototype.hasOwnProperty.call(OLD_ANCHORS, oldHash) && !d.getElementById(oldHash)) {
     var target = d.getElementById(OLD_ANCHORS[oldHash]);

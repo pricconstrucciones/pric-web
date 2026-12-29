@@ -27,13 +27,14 @@
 <link rel="apple-touch-icon" href="/imagenes/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@500;600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@500;600&family=Inter:wght@400;500;600&display=swap" /></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" /></noscript>
 
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="stylesheet" href="/assets/css/base.css?v=2876990e" />
-<link rel="stylesheet" href="/assets/css/site.css?v=9959a1d4" />
+<link rel="stylesheet" href="/assets/css/site.css?v=3b0f54d8" />
 <script src="/js/analytics.js?v=6adc1687"></script>
-<script src="/assets/js/site.js?v=90a1e975" defer></script>
+<script src="/assets/js/site.js?v=b9736955" defer></script>
 
 </head>
 <body class="" data-overlay data-project-type="Turismo / bodegas / viñedos">
@@ -49,82 +50,84 @@
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="mm-backdrop" data-mclose></div>
   <div class="mm-panel">
-    <div class="mm-head"><span class="mm-title">Menú</span><button class="mm-close" type="button" aria-label="Cerrar menú" data-mclose>✕</button></div>
+    <div class="mm-head"><span class="mm-title">Menú</span><button class="mm-close" type="button" aria-label="Cerrar menú" data-mclose><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <nav class="mm-links" aria-label="Navegación móvil"><a href="/" data-mclose>Inicio</a><a href="/civil/" data-mclose>Viviendas</a><a href="/empresas/" aria-current="page" data-mclose>Emprendimientos y empresas</a><a href="/urbanizaciones/" data-mclose>Urbanizaciones</a><a href="/#nosotros" data-mclose>Nosotros</a><a href="/#contacto" data-mclose>Contacto</a></nav>
-    <div class="mm-actions"><a href="#cotizar" class="btn-primary btn-block" data-mclose>Solicitar cotización</a></div>
+    <div class="mm-actions"><a href="#cotizar" class="btn-primary btn-block" data-mclose>Solicitar cotización <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     <div class="mm-foot"><a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp: +54 9 351 214-2900</a><a href="mailto:info@prichouse.com">info@prichouse.com</a></div>
   </div>
 </div>
 <main id="main">
 
 
-<section class="hero-x hero-x--turismo" id="top">
-  <div class="hero-x-media"><img src="/imagenes/opt/caso-turismo-cordoba.webp" srcset="/imagenes/r/opt-caso-turismo-cordoba-480.webp 480w, /imagenes/r/opt-caso-turismo-cordoba-800.webp 800w, /imagenes/opt/caso-turismo-cordoba.webp 1600w" sizes="100vw" alt="Complejo turístico de unidades modulares integrado al paisaje serrano (render conceptual)" width="1600" height="900" fetchpriority="high" decoding="async" /></div>
-  <div class="wrap hero-x-content">
-    <h1>Cabañas modulares para turismo y viñedos</h1>
+<section class="hero hero--page hero--turismo" id="top">
+  <div class="hero-visual"><div class="hero-bg"></div><img src="/imagenes/opt/caso-turismo-cordoba.webp" srcset="/imagenes/r/opt-caso-turismo-cordoba-480.webp 480w, /imagenes/r/opt-caso-turismo-cordoba-800.webp 800w, /imagenes/opt/caso-turismo-cordoba.webp 1600w" sizes="100vw" alt="Complejo turístico de unidades modulares integrado al paisaje serrano (render conceptual)" width="1600" height="900" class="hero-photo" fetchpriority="high" decoding="async" /><div class="hero-grid"></div><div class="hero-vignette"></div></div>
+  <div class="hero-content">
+    <span class="hero-meta"><span class="dot"></span> Turismo y bodegas</span>
+    <h1>Cabañas modulares para <span class="accent">turismo y viñedos</span></h1>
     <p class="sub">Unidades de alojamiento y espacios comunes para complejos turísticos, hotelería, bodegas y fincas.</p>
-    <div class="hero-x-cta"><a href="#cotizar" class="btn-primary" >Pedir una propuesta</a></div>
-    <p class="hero-x-note">Render ilustrativo.</p>
+    <div class="hero-cta"><a href="#cotizar" class="btn-primary" >Pedir una propuesta <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    <p class="hero-note">Render ilustrativo.</p>
   </div>
+  
 </section>
 <section class="r-stages"><div class="wrap">
-    <div class="narrow"><h2 class="h2" >Validar la demanda antes de invertir en grande</h2><p>Un proyecto de alojamiento concentra el riesgo al principio: hay que construir varias unidades antes de saber cómo va a ser la ocupación.</p><p>El sistema modular permite empezar con pocas unidades, medir la demanda por temporada y ampliar de a etapas.</p></div>
+    <div class="narrow"><div class="head"><h2 class="display-title h2">Validar la demanda antes de invertir en grande</h2></div><p>Un proyecto de alojamiento concentra el riesgo al principio: hay que construir varias unidades antes de saber cómo va a ser la ocupación.</p><p>El sistema modular permite empezar con pocas unidades, medir la demanda por temporada y ampliar de a etapas.</p></div>
     <figure class="pk-figure wide"><img src="/imagenes/aplicaciones/turismo-sendero.webp" srcset="/imagenes/r/aplicaciones-turismo-sendero-480.webp 480w, /imagenes/r/aplicaciones-turismo-sendero-800.webp 800w, /imagenes/aplicaciones/turismo-sendero.webp 1600w" sizes="100vw" alt="Sendero iluminado entre unidades de alojamiento al atardecer (render conceptual)" width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Render conceptual.</figcaption></figure>
     <h2 class="h2 sub-head">Un complejo que crece con la demanda.</h2>
     <ol class="stages"><li><h3>Primera temporada</h3><p>Pocas unidades de alojamiento para probar el destino y conocer a tu huésped.</p></li><li><h3>Experiencia</h3><p>Galerías hacia el paisaje, senderos y un espacio común para recibir o desayunar.</p></li><li><h3>Ampliación</h3><p>Nuevas unidades cuando la ocupación lo justifique, sobre un plano pensado desde el inicio.</p></li></ol>
     <div class="bodegas" id="bodegas"><h2 class="h3">Bodegas y viñedos</h2><p>Unidades de alojamiento, salas de degustación o espacios de recepción integrados a viñedos, fincas o bodegas, con terminaciones adaptadas a la identidad del proyecto.</p></div>
   </div></section>
 
-<section class="starts" id="configuraciones"><div class="wrap">
-  <header class="section-intro"><h2 class="h2" >Configuraciones para empezar.</h2><p>Precio por la unidad en USD. Traslado, instalación, bases y conexiones se cotizan aparte.</p></header>
+<section class="starts on-dark" id="configuraciones"><div class="wrap">
+  <header class="section-intro reveal"><div class="head"><span class="eyebrow"><span class="technical-line"></span>Modelos y precios</span><h2 class="display-title h2">Configuraciones <span class="accent">para empezar</span>.</h2></div><p>Precio por la unidad en USD. Traslado, instalación, bases y conexiones se cotizan aparte.</p></header>
   <div class="starts-grid"><article class="start">
       <div class="media-frame"><img src="/imagenes/modelos/deluxe-frente.webp" srcset="/imagenes/r/modelos-deluxe-frente-480.webp 480w, /imagenes/r/modelos-deluxe-frente-800.webp 800w, /imagenes/modelos/deluxe-frente.webp 1448w" sizes="(max-width:760px) 100vw, 33vw" alt="Vivienda modular PRIC HOUSE 37 m² Deluxe: frente con revestimiento símil madera y puerta doble vidriada (render)" width="1448" height="1086" loading="lazy" decoding="async" /></div>
       <p class="ref-note">Render ilustrativo.</p>
       <h3>Vivienda 37 m² Deluxe</h3><p class="price">USD 27.600</p>
-      <p class="start-actions"><a href="#cotizar" class="lnk" data-set-model="Vivienda 37 m² Deluxe">Cotizar <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20vivienda%20modular%2037%20m%C2%B2%20Deluxe%20para%20turismo%20%2F%20bodegas%20%2F%20vi%C3%B1edos." class="wa-link" target="_blank" rel="noopener" data-track="model_inquiry" data-model-value="27600" data-model-name="Vivienda 37 m² Deluxe" data-model-size="37" data-model-version="deluxe" data-has-gallery="no"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>WhatsApp</span></a></p>
+      <p class="start-actions"><a href="#cotizar" class="btn-secondary lnk" data-set-model="Vivienda 37 m² Deluxe">Cotizar <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20vivienda%20modular%2037%20m%C2%B2%20Deluxe%20para%20turismo%20%2F%20bodegas%20%2F%20vi%C3%B1edos." class="wa-link" target="_blank" rel="noopener" data-track="model_inquiry" data-model-value="27600" data-model-name="Vivienda 37 m² Deluxe" data-model-size="37" data-model-version="deluxe" data-has-gallery="no"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>WhatsApp</span></a></p>
     </article><article class="start">
       <div class="media-frame"><img src="/imagenes/modelos/deluxe-galeria-frente.webp" srcset="/imagenes/r/modelos-deluxe-galeria-frente-480.webp 480w, /imagenes/r/modelos-deluxe-galeria-frente-800.webp 800w, /imagenes/modelos/deluxe-galeria-frente.webp 1400w" sizes="(max-width:760px) 100vw, 33vw" alt="Vivienda modular PRIC HOUSE 37 m² Deluxe con galería, cubierta a dos aguas y puerta doble vidriada (render)" width="1400" height="789" loading="lazy" decoding="async" /></div>
       <p class="ref-note">Render ilustrativo.</p>
       <h3>Vivienda 37 m² Deluxe + galería y cubierta</h3><p class="price">USD 31.500</p>
-      <p class="start-actions"><a href="#cotizar" class="lnk" data-set-model="Vivienda 37 m² Deluxe + galería y cubierta">Cotizar <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20vivienda%20modular%2037%20m%C2%B2%20Deluxe%20%2B%20galer%C3%ADa%20y%20cubierta%20para%20turismo%20%2F%20bodegas%20%2F%20vi%C3%B1edos." class="wa-link" target="_blank" rel="noopener" data-track="model_inquiry" data-model-value="31500" data-model-name="Vivienda 37 m² Deluxe + galería y cubierta" data-model-size="37" data-model-version="deluxe" data-has-gallery="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>WhatsApp</span></a></p>
+      <p class="start-actions"><a href="#cotizar" class="btn-secondary lnk" data-set-model="Vivienda 37 m² Deluxe + galería y cubierta">Cotizar <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20vivienda%20modular%2037%20m%C2%B2%20Deluxe%20%2B%20galer%C3%ADa%20y%20cubierta%20para%20turismo%20%2F%20bodegas%20%2F%20vi%C3%B1edos." class="wa-link" target="_blank" rel="noopener" data-track="model_inquiry" data-model-value="31500" data-model-name="Vivienda 37 m² Deluxe + galería y cubierta" data-model-size="37" data-model-version="deluxe" data-has-gallery="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>WhatsApp</span></a></p>
     </article><article class="start">
       <div class="media-frame is-ref"><img src="/imagenes/aplicaciones/gastronomia-salon.jpg" srcset="/imagenes/r/aplicaciones-gastronomia-salon-480.webp 480w, /imagenes/r/aplicaciones-gastronomia-salon-800.webp 800w, /imagenes/aplicaciones/gastronomia-salon.jpg 1536w" sizes="(max-width:760px) 100vw, 33vw" alt="Salón modular con paños vidriados y mesas exteriores, referencia de uso comercial (render)" width="1536" height="717" loading="lazy" decoding="async" /></div>
       <p class="ref-note">Referencia de salón comercial. No representa la configuración exacta.</p>
       <h3>SUM 74 m² Standard</h3><p class="price">USD 42.300</p>
-      <p class="start-actions"><a href="#cotizar" class="lnk" data-set-model="SUM 74 m² Standard">Cotizar <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Sal%C3%B3n%20de%20Espacios%20M%C3%BAltiples%2074%20m%C2%B2%20Standard%20para%20turismo%20%2F%20bodegas%20%2F%20vi%C3%B1edos." class="wa-link" target="_blank" rel="noopener" data-track="model_inquiry" data-model-value="42300" data-model-name="SUM 74 m² Standard" data-model-size="74" data-model-version="standard" data-has-gallery="no"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>WhatsApp</span></a></p>
+      <p class="start-actions"><a href="#cotizar" class="btn-secondary lnk" data-set-model="SUM 74 m² Standard">Cotizar <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Sal%C3%B3n%20de%20Espacios%20M%C3%BAltiples%2074%20m%C2%B2%20Standard%20para%20turismo%20%2F%20bodegas%20%2F%20vi%C3%B1edos." class="wa-link" target="_blank" rel="noopener" data-track="model_inquiry" data-model-value="42300" data-model-name="SUM 74 m² Standard" data-model-size="74" data-model-version="standard" data-has-gallery="no"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>WhatsApp</span></a></p>
     </article></div>
-  <p class="section-links"><a href="/empresas/#configuraciones" class="lnk" >Ver todas las configuraciones <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>
+  <p class="section-links"><a href="/empresas/#configuraciones" class="btn-secondary lnk" >Ver todas las configuraciones <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>
 </div></section>
 
 <section class="proceso" id="proceso">
   <div class="wrap">
-    <h2 class="h2" >Cómo se implementa.</h2>
-    <ol class="steps"><li><h3>Predio y concepto</h3><p>Ubicación, accesos, vistas y tipo de huésped.</p></li><li><h3>Primera etapa</h3><p>Cantidad inicial de unidades y espacios comunes.</p></li><li><h3>Implantación</h3><p>Orientación y separación de las unidades, redes y senderos.</p></li><li><h3>Ampliación</h3><p>Nuevas unidades cuando la ocupación lo justifique.</p></li></ol>
+    <div class="section-head reveal"><div class="head"><span class="eyebrow"><span class="technical-line"></span>Cómo trabajamos</span><h2 class="display-title h2">Cómo se implementa.</h2></div></div>
+    <ol class="timeline reveal delay-1"><li class="timeline-step"><span class="n">01</span><h3>Predio y concepto</h3><p>Ubicación, accesos, vistas y tipo de huésped.</p></li><li class="timeline-step"><span class="n">02</span><h3>Primera etapa</h3><p>Cantidad inicial de unidades y espacios comunes.</p></li><li class="timeline-step"><span class="n">03</span><h3>Implantación</h3><p>Orientación y separación de las unidades, redes y senderos.</p></li><li class="timeline-step"><span class="n">04</span><h3>Ampliación</h3><p>Nuevas unidades cuando la ocupación lo justifique.</p></li></ol>
     <p class="steps-note">La habilitación turística, el acceso de camiones a zonas serranas y la disponibilidad de agua y energía se revisan antes de definir la cantidad de unidades.</p>
   </div>
 </section>
-<section class="contacto" id="cotizar">
+<section class="contacto on-dark" id="cotizar">
   <div class="wrap contacto-grid">
-    <div class="contacto-side">
-      <h2 class="h2" >Pedí una propuesta.</h2>
+    <div class="contacto-side reveal">
+      <div class="head"><span class="eyebrow"><span class="technical-line"></span>Hablemos</span><h2 class="display-title h2">Pedí una propuesta.</h2></div>
       <p>Con los datos principales definimos configuración, logística y alcance.</p>
-      <div class="contacto-quick">
-        <p>¿Preferís una respuesta rápida?</p>
-        <a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20una%20propuesta%20modular%20para%3A%20turismo%20%2F%20bodegas%20%2F%20vi%C3%B1edos." class="wa-link" target="_blank" rel="noopener" ><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>Escribinos por WhatsApp</span></a>
+      <div class="contacto-alt">
+        <a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20una%20propuesta%20modular%20para%3A%20turismo%20%2F%20bodegas%20%2F%20vi%C3%B1edos." target="_blank" rel="noopener">WhatsApp: +54 9 351 214-2900</a>
         <a href="mailto:info@prichouse.com">info@prichouse.com</a>
+        <span>Córdoba, Argentina — operamos en todo el país</span>
       </div>
     </div>
-    <form class="cf lead-form" id="rubro-turismo" data-lead-form data-form-id="rubro_turismo" data-vertical="empresas" novalidate>
+    <div class="reveal delay-1"><form class="cf lead-form" id="rubro-turismo" data-lead-form data-form-id="rubro_turismo" data-vertical="empresas" novalidate>
   <div class="hp" aria-hidden="true"><label>No completar este campo<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
   <input type="hidden" name="model" value="" /><p class="cf-chosen" data-chosen hidden></p><div class="cf-row"><div class="cf-field"><label for="rubro-turismo-name">Nombre y apellido <span class="req">*</span></label><input type="text" id="rubro-turismo-name" name="name" maxlength="120" required autocomplete="name" aria-describedby="rubro-turismo-name-err" /><span class="cf-err" id="rubro-turismo-name-err" data-err-for="rubro-turismo-name" aria-live="polite"></span></div><div class="cf-field"><label for="rubro-turismo-company">Empresa o emprendimiento <span class="req">*</span></label><input type="text" id="rubro-turismo-company" name="company" maxlength="120" required autocomplete="organization" aria-describedby="rubro-turismo-company-err" /><span class="cf-err" id="rubro-turismo-company-err" data-err-for="rubro-turismo-company" aria-live="polite"></span></div></div><div class="cf-row"><div class="cf-field"><label for="rubro-turismo-phone">Teléfono / WhatsApp <span class="req">*</span></label><input type="tel" id="rubro-turismo-phone" name="phone" maxlength="40" required autocomplete="tel" aria-describedby="rubro-turismo-phone-err" inputmode="tel" /><span class="cf-err" id="rubro-turismo-phone-err" data-err-for="rubro-turismo-phone" aria-live="polite"></span></div><div class="cf-field"><label for="rubro-turismo-email">Email <span class="opt">(opcional)</span></label><input type="email" id="rubro-turismo-email" name="email" maxlength="160" autocomplete="email" aria-describedby="rubro-turismo-email-err" /><span class="cf-err" id="rubro-turismo-email-err" data-err-for="rubro-turismo-email" aria-live="polite"></span></div></div><div class="cf-row"><div class="cf-field"><label for="rubro-turismo-province">Provincia <span class="req">*</span></label><select id="rubro-turismo-province" name="province" required aria-describedby="rubro-turismo-province-err"><option value="">Seleccionar…</option><option value="Buenos Aires">Buenos Aires</option><option value="Ciudad Autónoma de Buenos Aires">Ciudad Autónoma de Buenos Aires</option><option value="Catamarca">Catamarca</option><option value="Chaco">Chaco</option><option value="Chubut">Chubut</option><option value="Córdoba">Córdoba</option><option value="Corrientes">Corrientes</option><option value="Entre Ríos">Entre Ríos</option><option value="Formosa">Formosa</option><option value="Jujuy">Jujuy</option><option value="La Pampa">La Pampa</option><option value="La Rioja">La Rioja</option><option value="Mendoza">Mendoza</option><option value="Misiones">Misiones</option><option value="Neuquén">Neuquén</option><option value="Río Negro">Río Negro</option><option value="Salta">Salta</option><option value="San Juan">San Juan</option><option value="San Luis">San Luis</option><option value="Santa Cruz">Santa Cruz</option><option value="Santa Fe">Santa Fe</option><option value="Santiago del Estero">Santiago del Estero</option><option value="Tierra del Fuego">Tierra del Fuego</option><option value="Tucumán">Tucumán</option></select><span class="cf-err" id="rubro-turismo-province-err" data-err-for="rubro-turismo-province" aria-live="polite"></span></div><div class="cf-field"><label for="rubro-turismo-locality">Localidad <span class="opt">(opcional)</span></label><input type="text" id="rubro-turismo-locality" name="locality" maxlength="120" autocomplete="address-level2" aria-describedby="rubro-turismo-locality-err" /><span class="cf-err" id="rubro-turismo-locality-err" data-err-for="rubro-turismo-locality" aria-live="polite"></span></div></div><input type="hidden" name="project_type" value="Turismo / bodegas / viñedos" /><div class="cf-field"><label for="rubro-turismo-timeframe">¿En qué plazo estimás hacerlo? <span class="opt">(opcional)</span></label><select id="rubro-turismo-timeframe" name="timeframe" aria-describedby="rubro-turismo-timeframe-err"><option value="">Seleccionar…</option><option value="Lo antes posible">Lo antes posible</option><option value="En 1 a 3 meses">En 1 a 3 meses</option><option value="En 3 a 6 meses">En 3 a 6 meses</option><option value="En más de 6 meses">En más de 6 meses</option><option value="Todavía no lo sé">Todavía no lo sé</option></select><span class="cf-err" id="rubro-turismo-timeframe-err" data-err-for="rubro-turismo-timeframe" aria-live="polite"></span></div><div class="cf-field cf-full"><label for="rubro-turismo-message">¿Qué necesitás resolver? <span class="opt">(opcional)</span></label><textarea id="rubro-turismo-message" name="message" rows="3" maxlength="1000" placeholder="Uso, cantidad de personas o unidades, plazos, accesos al lugar…"></textarea><span class="cf-err" id="rubro-turismo-message-err" data-err-for="rubro-turismo-message" aria-live="polite"></span></div>
   <div class="cf-final">
     <div class="cf-consent"><input type="checkbox" id="rubro-turismo-consent" name="consent" required aria-describedby="rubro-turismo-consent-err" /><label for="rubro-turismo-consent">Acepto que PRIC HOUSE guarde estos datos para responder mi consulta, según la <a href="/privacidad/">Política de privacidad</a>.</label></div>
     <span class="cf-err" id="rubro-turismo-consent-err" data-err-for="rubro-turismo-consent" aria-live="polite"></span>
-    <div class="cf-actions"><button type="submit" class="btn-primary">Solicitar propuesta</button></div>
+    <div class="cf-actions"><button type="submit" class="btn-primary btn-block">Solicitar propuesta <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
   </div>
   <div class="lead-result" role="status" tabindex="-1" hidden></div>
   <noscript><p class="cf-note">Este formulario necesita JavaScript. Escribinos por <a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20hacer%20una%20consulta.">WhatsApp</a> o a info@prichouse.com.</p></noscript>
-</form>
+</form></div>
   </div>
 </section>
 </main>
@@ -133,7 +136,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <div class="lg"><span class="logo-plate"><img src="/imagenes/opt/logo-pric-house-ui.webp" alt="" width="20" height="24" loading="lazy" /></span><span class="t">PRIC HOUSE</span></div>
-        <p>Soluciones modulares para cada proyecto, con el respaldo de PRIC Construcciones.</p>
+        <p>Arquitectura modular para personas, empresas y proyectos, con el respaldo de PRIC Construcciones.</p>
       </div>
       <div class="foot-col"><p class="foot-h">Viviendas</p><ul>
         <li><a href="/civil/">Modelos y precios</a></li><li><a href="/civil/comparador/">Comparador</a></li><li><a href="/civil/configurador/">Configurador</a></li></ul></div>
@@ -147,12 +150,12 @@
         <li><a href="/privacidad/">Política de privacidad</a></li>
         <li><a href="#" data-cookie-settings>Configurar cookies</a></li></ul></div>
     </div>
-    <div class="foot-legal"><span>© 2026 PRIC HOUSE · PRIC Construcciones · Todos los derechos reservados</span><span>Córdoba, Argentina</span></div>
+    <div class="foot-legal"><span>© 2026 PRIC HOUSE · PRIC Construcciones · Todos los derechos reservados</span><span>Viviendas · Emprendimientos y empresas · Urbanizaciones</span></div>
   </div>
 </footer>
 <div class="fab-bar" data-fab>
   <a class="fab-wa" href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20una%20propuesta%20modular%20para%3A%20turismo%20%2F%20bodegas%20%2F%20vi%C3%B1edos." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></a>
 </div>
-<button type="button" class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
+<button type="button" class="back-top" id="backTop" aria-label="Volver arriba"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
 </body>
 </html>

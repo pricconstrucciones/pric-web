@@ -40,7 +40,7 @@
       card.appendChild(fig);
       card.appendChild(el('h2', v.name));
       card.appendChild(el('p', v.price, 'price'));
-      var a = el('a', 'Ver ficha', 'lnk'); a.href = v.url; card.appendChild(a);
+      var a = el('a', 'Ver ficha', 'btn-secondary'); a.href = v.url; card.appendChild(a);
       cols.appendChild(card);
     });
     function row(label, a, b) {

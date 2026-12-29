@@ -27,13 +27,14 @@
 <link rel="apple-touch-icon" href="/imagenes/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@500;600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@500;600&family=Inter:wght@400;500;600&display=swap" /></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" /></noscript>
 
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="stylesheet" href="/assets/css/base.css?v=2876990e" />
-<link rel="stylesheet" href="/assets/css/site.css?v=9959a1d4" />
+<link rel="stylesheet" href="/assets/css/site.css?v=3b0f54d8" />
 <script src="/js/analytics.js?v=6adc1687"></script>
-<script src="/assets/js/site.js?v=90a1e975" defer></script>
+<script src="/assets/js/site.js?v=b9736955" defer></script>
 
 </head>
 <body class="" data-overlay >
@@ -49,52 +50,54 @@
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="mm-backdrop" data-mclose></div>
   <div class="mm-panel">
-    <div class="mm-head"><span class="mm-title">Menú</span><button class="mm-close" type="button" aria-label="Cerrar menú" data-mclose>✕</button></div>
+    <div class="mm-head"><span class="mm-title">Menú</span><button class="mm-close" type="button" aria-label="Cerrar menú" data-mclose><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <nav class="mm-links" aria-label="Navegación móvil"><a href="/" data-mclose>Inicio</a><a href="/civil/" data-mclose>Viviendas</a><a href="/empresas/" data-mclose>Emprendimientos y empresas</a><a href="/urbanizaciones/" aria-current="page" data-mclose>Urbanizaciones</a><a href="/#nosotros" data-mclose>Nosotros</a><a href="/#contacto" data-mclose>Contacto</a></nav>
-    <div class="mm-actions"><a href="#cotizar" class="btn-primary btn-block" data-mclose>Solicitar cotización</a></div>
+    <div class="mm-actions"><a href="#cotizar" class="btn-primary btn-block" data-mclose>Solicitar cotización <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     <div class="mm-foot"><a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp: +54 9 351 214-2900</a><a href="mailto:info@prichouse.com">info@prichouse.com</a></div>
   </div>
 </div>
 <main id="main">
 
 
-<section class="hero-x hero-x--urban" id="top">
-  <div class="hero-x-media"><img src="/imagenes/urbanizaciones/implantacion-nocturna.webp" srcset="/imagenes/r/urbanizaciones-implantacion-nocturna-480.webp 480w, /imagenes/r/urbanizaciones-implantacion-nocturna-800.webp 800w, /imagenes/urbanizaciones/implantacion-nocturna.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" /></div>
-  <div class="wrap hero-x-content">
-    <h1>Infraestructura modular donde está la operación.</h1>
+<section class="hero hero--page has-attrs hero--urban" id="top">
+  <div class="hero-visual"><div class="hero-bg"></div><img src="/imagenes/urbanizaciones/implantacion-nocturna.webp" srcset="/imagenes/r/urbanizaciones-implantacion-nocturna-480.webp 480w, /imagenes/r/urbanizaciones-implantacion-nocturna-800.webp 800w, /imagenes/urbanizaciones/implantacion-nocturna.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" class="hero-photo" fetchpriority="high" decoding="async" /><div class="hero-grid"></div><div class="hero-vignette"></div></div>
+  <div class="hero-content">
+    <span class="hero-meta"><span class="dot"></span> Urbanizaciones y campamentos</span>
+    <h1>Infraestructura modular donde está <span class="accent">la operación</span>.</h1>
     <p class="sub">Campamentos y urbanizaciones para energía, minería y proyectos alejados de los centros urbanos.</p>
-    <div class="hero-x-cta"><a href="#cotizar" class="btn-primary" >Solicitar propuesta técnica</a></div>
-    <p class="hero-x-note">Render conceptual.</p>
+    <div class="hero-cta"><a href="#cotizar" class="btn-primary" >Solicitar propuesta técnica <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    <p class="hero-note">Render conceptual.</p>
   </div>
+  <div class="hero-attrs"><div class="hero-attr"><div class="n">01</div><div class="t">Planificación integral</div></div><div class="hero-attr"><div class="n">02</div><div class="t">Logística</div></div><div class="hero-attr"><div class="n">03</div><div class="t">Montaje</div></div><div class="hero-attr"><div class="n">04</div><div class="t">Ejecución por etapas</div></div></div>
 </section>
 
 <section class="capabilities" id="componentes">
   <div class="wrap two-col">
-    <div class="sticky"><h2 class="h2" >Cuando la operación está lejos, el alojamiento es parte del proyecto.</h2>
+    <div class="sticky"><div class="head"><span class="eyebrow"><span class="technical-line"></span>Energía y minería</span><h2 class="display-title h2">Cuando la operación está lejos, el alojamiento es <span class="accent">parte del proyecto</span>.</h2></div>
       <p>Para empresas energéticas, operaciones mineras, bases operativas y alojamiento corporativo.</p></div>
     <dl class="program"><div><dt>Planificación integral</dt><dd>Implantación, circulaciones, sectores y cronograma resueltos como un solo proyecto.</dd></div><div><dt>Transporte y logística</dt><dd>Orden de salida, accesos e ingreso de equipos según el predio.</dd></div><div><dt>Bases</dt><dd>Se definen según el suelo y las unidades; su alcance queda detallado en la propuesta técnica.</dd></div><div><dt>Montaje</dt><dd>Secuencia por sectores para habilitar el conjunto de forma ordenada.</dd></div><div><dt>Redes de servicios</dt><dd>Agua, energía, desagües y datos, con alcance y responsables definidos por proyecto.</dd></div><div><dt>Ejecución por etapas</dt><dd>La implantación prevé desde el inicio dónde crece el campamento.</dd></div></dl>
   </div>
 </section>
 
-<section class="scales" id="escalas">
+<section class="scales on-dark" id="escalas">
   <div class="wrap">
-    <header class="section-intro"><h2 class="h2" >Tres escalas de referencia.</h2><p>Implantaciones conceptuales: la cantidad de unidades y servicios se define en la propuesta técnica.</p></header>
+    <header class="section-intro"><div class="head"><span class="eyebrow"><span class="technical-line"></span>Implantaciones</span><h2 class="display-title h2">Tres escalas <span class="accent">de referencia</span>.</h2></div><p>Implantaciones conceptuales: la cantidad de unidades y servicios se define en la propuesta técnica.</p></header>
     <figure class="scale">
       <div class="media-frame"><img src="/imagenes/urbanizaciones/campamento-50-personas.webp" srcset="/imagenes/r/urbanizaciones-campamento-50-personas-480.webp 480w, /imagenes/r/urbanizaciones-campamento-50-personas-800.webp 800w, /imagenes/urbanizaciones/campamento-50-personas.webp 1536w" sizes="(max-width:1280px) 100vw, 1184px" alt="Implantación modular para 50 personas, vista aérea (render conceptual)" width="1536" height="1024" loading="lazy" decoding="async" /></div>
-      <figcaption><h3>50 personas</h3><p>Base operativa o primera etapa de un proyecto.</p><a href="#cotizar" class="lnk" data-capacity="Hasta 50 personas">Consultar por 50 personas <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></figcaption>
+      <figcaption><h3>50 personas</h3><p>Base operativa o primera etapa de un proyecto.</p><a href="#cotizar" class="btn-secondary lnk" data-capacity="Hasta 50 personas">Consultar por 50 personas <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></figcaption>
     </figure><figure class="scale">
       <div class="media-frame"><img src="/imagenes/urbanizaciones/campamento-100-personas.webp" srcset="/imagenes/r/urbanizaciones-campamento-100-personas-480.webp 480w, /imagenes/r/urbanizaciones-campamento-100-personas-800.webp 800w, /imagenes/urbanizaciones/campamento-100-personas.webp 1536w" sizes="(max-width:1280px) 100vw, 1184px" alt="Implantación modular para 100 personas, vista aérea (render conceptual)" width="1536" height="1024" loading="lazy" decoding="async" /></div>
-      <figcaption><h3>100 personas</h3><p>Operación estable, con alojamiento y servicios por sectores.</p><a href="#cotizar" class="lnk" data-capacity="51 a 100 personas">Consultar por 100 personas <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></figcaption>
+      <figcaption><h3>100 personas</h3><p>Operación estable, con alojamiento y servicios por sectores.</p><a href="#cotizar" class="btn-secondary lnk" data-capacity="51 a 100 personas">Consultar por 100 personas <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></figcaption>
     </figure><figure class="scale">
       <div class="media-frame"><img src="/imagenes/urbanizaciones/campamento-300-personas.webp" srcset="/imagenes/r/urbanizaciones-campamento-300-personas-480.webp 480w, /imagenes/r/urbanizaciones-campamento-300-personas-800.webp 800w, /imagenes/urbanizaciones/campamento-300-personas.webp 1536w" sizes="(max-width:1280px) 100vw, 1184px" alt="Implantación modular para 300 personas, vista aérea (render conceptual)" width="1536" height="1024" loading="lazy" decoding="async" /></div>
-      <figcaption><h3>300 personas</h3><p>Gran escala, planificada como un conjunto y ejecutable por etapas.</p><a href="#cotizar" class="lnk" data-capacity="101 a 300 personas">Consultar por 300 personas <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></figcaption>
+      <figcaption><h3>300 personas</h3><p>Gran escala, planificada como un conjunto y ejecutable por etapas.</p><a href="#cotizar" class="btn-secondary lnk" data-capacity="101 a 300 personas">Consultar por 300 personas <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></figcaption>
     </figure>
   </div>
 </section>
 
 <section class="components">
   <div class="wrap">
-    <header class="section-intro"><h2 class="h2" >Mucho más que dormitorios.</h2><p>Alojamiento, servicios e infraestructura complementaria dentro de una misma implantación.</p></header>
+    <header class="section-intro"><div class="head"><span class="eyebrow"><span class="technical-line"></span>Infraestructura complementaria</span><h2 class="display-title h2">Mucho más que <span class="accent">dormitorios</span>.</h2></div><p>Alojamiento, servicios e infraestructura complementaria dentro de una misma implantación.</p></header>
     <ul class="component-list"><li>Unidades habitacionales</li><li>Comedores</li><li>Cocinas</li><li>Sanitarios y vestuarios</li><li>Oficinas</li><li>Áreas comunes</li><li>Control de acceso</li><li>Depósitos y estacionamiento</li></ul>
     <div class="duo">
       <figure class="pk-figure"><img src="/imagenes/urbanizaciones/comedor-campamento.webp" srcset="/imagenes/r/urbanizaciones-comedor-campamento-480.webp 480w, /imagenes/r/urbanizaciones-comedor-campamento-800.webp 800w, /imagenes/urbanizaciones/comedor-campamento.webp 1536w" sizes="(max-width:760px) 100vw, 50vw" alt="Comedor vidriado de un campamento con área exterior de noche (render conceptual)" width="1536" height="1024" loading="lazy" decoding="async" /><figcaption>Comedor y área común.</figcaption></figure>
@@ -103,58 +106,63 @@
   </div>
 </section>
 
-<section class="photos">
+<section class="photos on-dark">
   <div class="wrap">
-    <header class="section-intro"><h2 class="h2" >Transporte y montaje.</h2><p>Fotografías de traslado e instalación de unidades.</p></header>
+    <header class="section-intro"><div class="head"><span class="eyebrow"><span class="technical-line"></span>Fotografías reales</span><h2 class="display-title h2">Transporte <span class="accent">y montaje</span>.</h2></div><p>Fotografías de traslado e instalación de unidades.</p></header>
     <div class="gallery" aria-label="Fotografías de transporte y montaje"><figure class="gallery-item"><button type="button" class="gallery-zoom" data-zoom="/imagenes/opt/instalacion-grua-traslado.webp" aria-label="Ampliar: Fotografía de un camión con hidrogrúa descargando una unidad plegada"><img src="/imagenes/opt/instalacion-grua-traslado.webp" srcset="/imagenes/r/opt-instalacion-grua-traslado-480.webp 480w, /imagenes/r/opt-instalacion-grua-traslado-800.webp 800w, /imagenes/opt/instalacion-grua-traslado.webp 1200w" sizes="(max-width:640px) 100vw, 33vw" alt="Fotografía de un camión con hidrogrúa descargando una unidad plegada" width="1200" height="1600" loading="lazy" decoding="async" /></button><figcaption>Traslado</figcaption></figure><figure class="gallery-item"><button type="button" class="gallery-zoom" data-zoom="/imagenes/opt/instalacion-grua-lateral.webp" aria-label="Ampliar: Fotografía de operarios guiando una unidad suspendida por la grúa"><img src="/imagenes/opt/instalacion-grua-lateral.webp" srcset="/imagenes/r/opt-instalacion-grua-lateral-480.webp 480w, /imagenes/r/opt-instalacion-grua-lateral-800.webp 800w, /imagenes/opt/instalacion-grua-lateral.webp 1164w" sizes="(max-width:640px) 100vw, 33vw" alt="Fotografía de operarios guiando una unidad suspendida por la grúa" width="1164" height="1600" loading="lazy" decoding="async" /></button><figcaption>Montaje</figcaption></figure></div>
   </div>
 </section>
 
 <section class="proceso" id="proceso">
   <div class="wrap">
-    <h2 class="h2" >Del predio al campamento en funcionamiento.</h2>
-    <ol class="steps"><li><h3>Relevamiento del predio</h3><p>Ubicación, accesos, suelo, servicios y requisitos de la operadora.</p></li><li><h3>Propuesta técnica</h3><p>Implantación, componentes, etapas y cronograma.</p></li><li><h3>Logística</h3><p>Orden de salida e ingreso de equipos según los accesos.</p></li><li><h3>Montaje</h3><p>Instalación por sectores y puesta en funcionamiento coordinada.</p></li></ol>
+    <div class="section-head reveal"><div class="head"><span class="eyebrow"><span class="technical-line"></span>Cómo trabajamos</span><h2 class="display-title h2">Del predio al campamento <span class="accent-ink">en funcionamiento</span>.</h2></div></div>
+    <ol class="timeline reveal delay-1"><li class="timeline-step"><span class="n">01</span><h3>Relevamiento del predio</h3><p>Ubicación, accesos, suelo, servicios y requisitos de la operadora.</p></li><li class="timeline-step"><span class="n">02</span><h3>Propuesta técnica</h3><p>Implantación, componentes, etapas y cronograma.</p></li><li class="timeline-step"><span class="n">03</span><h3>Logística</h3><p>Orden de salida e ingreso de equipos según los accesos.</p></li><li class="timeline-step"><span class="n">04</span><h3>Montaje</h3><p>Instalación por sectores y puesta en funcionamiento coordinada.</p></li></ol>
     
   </div>
 </section>
-<section class="respaldo-band" id="respaldo" aria-label="Respaldo empresarial">
-  <div class="wrap respaldo-band-grid">
-    <p class="big"><b>+20</b><span>años de trayectoria de PRIC Construcciones</span></p>
-    <div>
-      <h2 class="h2" >La experiencia de una constructora detrás de cada módulo.</h2>
-      <ul class="plain-list"><li>Cobertura nacional</li><li>Traslado y montaje coordinado</li><li>Proyectos a medida</li></ul>
-      <a href="https://www.pricconstrucciones.com.ar/works.html" class="lnk" target="_blank" rel="noopener noreferrer">Obras de PRIC Construcciones <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<section class="respaldo" id="respaldo">
+  <div class="wrap">
+    <div class="respaldo-grid">
+      <div class="reveal"><div class="respaldo-num">+20<span class="u">años de<br/>trayectoria</span></div></div>
+      <div class="respaldo-text reveal delay-1">
+        <span class="eyebrow"><span class="technical-line"></span>El respaldo</span>
+        <h2 class="display-title h-respaldo">La confianza no empieza con una promesa. Empieza con <span class="accent-ink">experiencia</span>.</h2>
+        <p>PRIC HOUSE está respaldada por PRIC&nbsp;Construcciones, que ejecuta proyectos para clientes corporativos de alto estándar en todo el país.</p>
+        <p>Esa trayectoria te da certeza: del otro lado hay una empresa que ya demostró que cumple.</p>
+        <a href="https://www.pricconstrucciones.com.ar/works.html" class="btn-secondary respaldo-link" target="_blank" rel="noopener noreferrer">Conocé PRIC Construcciones <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="respaldo-media reveal delay-2"><div class="media-frame media-frame--4-5"><img src="/imagenes/opt/instalacion-grua-lateral.webp" srcset="/imagenes/r/opt-instalacion-grua-lateral-480.webp 480w, /imagenes/r/opt-instalacion-grua-lateral-800.webp 800w, /imagenes/opt/instalacion-grua-lateral.webp 1164w" sizes="(max-width:760px) 100vw, 50vw" alt="Módulo descendiendo con grúa sobre sus bases, con operarios guiando la instalación" width="1164" height="1600" loading="lazy" decoding="async" /></div></div>
     </div>
   </div>
 </section>
 <section class="faq" id="faq">
   <div class="wrap faq-grid">
-    <h2 class="h2" >Antes de pedir la propuesta</h2>
+    <div class="head"><span class="eyebrow"><span class="technical-line"></span>Antes de decidir</span><h2 class="display-title h2">Antes de pedir <span class="accent">la propuesta</span></h2></div>
     <div class="faq-list"><details class="faq-item"><summary class="faq-q"><span>¿Se puede implementar por etapas?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a"><p>Sí. Se puede planificar una primera etapa y sumar unidades e infraestructura a medida que avanza la operación.</p></div></details><details class="faq-item"><summary class="faq-q"><span>¿Qué pasa con las redes de servicios?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a"><p>Agua, energía, desagües y datos dependen del predio. Su alcance y responsables se definen en la propuesta técnica.</p></div></details><details class="faq-item"><summary class="faq-q"><span>¿Cuál es el plazo de implementación?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a"><p>Depende de la escala, la ubicación, los accesos y el estado del predio. Se informa en el cronograma de la propuesta.</p></div></details></div>
   </div>
 </section>
-<section class="contacto" id="cotizar">
+<section class="contacto on-dark" id="cotizar">
   <div class="wrap contacto-grid">
-    <div class="contacto-side">
-      <h2 class="h2" >Solicitá una propuesta técnica.</h2>
+    <div class="contacto-side reveal">
+      <div class="head"><span class="eyebrow"><span class="technical-line"></span>Hablemos</span><h2 class="display-title h2">Solicitá una propuesta técnica.</h2></div>
       <p>Cuanto más precisos sean la ubicación, la capacidad y la fecha, más ajustada será la primera propuesta.</p>
-      <div class="contacto-quick">
-        <p>¿Preferís una respuesta rápida?</p>
-        <a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20una%20propuesta%20para%20un%20campamento%20o%20urbanizaci%C3%B3n%20modular." class="wa-link" target="_blank" rel="noopener" ><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>Escribinos por WhatsApp</span></a>
+      <div class="contacto-alt">
+        <a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20una%20propuesta%20para%20un%20campamento%20o%20urbanizaci%C3%B3n%20modular." target="_blank" rel="noopener">WhatsApp: +54 9 351 214-2900</a>
         <a href="mailto:info@prichouse.com">info@prichouse.com</a>
+        <span>Córdoba, Argentina — operamos en todo el país</span>
       </div>
     </div>
-    <form class="cf lead-form" id="urbanizaciones-propuesta" data-lead-form data-form-id="urbanizaciones_propuesta" data-vertical="urbanizaciones" novalidate>
+    <div class="reveal delay-1"><form class="cf lead-form" id="urbanizaciones-propuesta" data-lead-form data-form-id="urbanizaciones_propuesta" data-vertical="urbanizaciones" novalidate>
   <div class="hp" aria-hidden="true"><label>No completar este campo<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
   <div class="cf-row"><div class="cf-field"><label for="urbanizaciones-propuesta-name">Nombre y apellido <span class="req">*</span></label><input type="text" id="urbanizaciones-propuesta-name" name="name" maxlength="120" required autocomplete="name" aria-describedby="urbanizaciones-propuesta-name-err" /><span class="cf-err" id="urbanizaciones-propuesta-name-err" data-err-for="urbanizaciones-propuesta-name" aria-live="polite"></span></div><div class="cf-field"><label for="urbanizaciones-propuesta-company">Empresa <span class="req">*</span></label><input type="text" id="urbanizaciones-propuesta-company" name="company" maxlength="120" required autocomplete="organization" aria-describedby="urbanizaciones-propuesta-company-err" /><span class="cf-err" id="urbanizaciones-propuesta-company-err" data-err-for="urbanizaciones-propuesta-company" aria-live="polite"></span></div></div><div class="cf-row"><div class="cf-field"><label for="urbanizaciones-propuesta-phone">Teléfono / WhatsApp <span class="req">*</span></label><input type="tel" id="urbanizaciones-propuesta-phone" name="phone" maxlength="40" required autocomplete="tel" aria-describedby="urbanizaciones-propuesta-phone-err" inputmode="tel" /><span class="cf-err" id="urbanizaciones-propuesta-phone-err" data-err-for="urbanizaciones-propuesta-phone" aria-live="polite"></span></div><div class="cf-field"><label for="urbanizaciones-propuesta-email">Email <span class="req">*</span></label><input type="email" id="urbanizaciones-propuesta-email" name="email" maxlength="160" required autocomplete="email" aria-describedby="urbanizaciones-propuesta-email-err" /><span class="cf-err" id="urbanizaciones-propuesta-email-err" data-err-for="urbanizaciones-propuesta-email" aria-live="polite"></span></div></div><div class="cf-row"><div class="cf-field"><label for="urbanizaciones-propuesta-province">Provincia <span class="req">*</span></label><select id="urbanizaciones-propuesta-province" name="province" required aria-describedby="urbanizaciones-propuesta-province-err"><option value="">Seleccionar…</option><option value="Buenos Aires">Buenos Aires</option><option value="Ciudad Autónoma de Buenos Aires">Ciudad Autónoma de Buenos Aires</option><option value="Catamarca">Catamarca</option><option value="Chaco">Chaco</option><option value="Chubut">Chubut</option><option value="Córdoba">Córdoba</option><option value="Corrientes">Corrientes</option><option value="Entre Ríos">Entre Ríos</option><option value="Formosa">Formosa</option><option value="Jujuy">Jujuy</option><option value="La Pampa">La Pampa</option><option value="La Rioja">La Rioja</option><option value="Mendoza">Mendoza</option><option value="Misiones">Misiones</option><option value="Neuquén">Neuquén</option><option value="Río Negro">Río Negro</option><option value="Salta">Salta</option><option value="San Juan">San Juan</option><option value="San Luis">San Luis</option><option value="Santa Cruz">Santa Cruz</option><option value="Santa Fe">Santa Fe</option><option value="Santiago del Estero">Santiago del Estero</option><option value="Tierra del Fuego">Tierra del Fuego</option><option value="Tucumán">Tucumán</option></select><span class="cf-err" id="urbanizaciones-propuesta-province-err" data-err-for="urbanizaciones-propuesta-province" aria-live="polite"></span></div><div class="cf-field"><label for="urbanizaciones-propuesta-locality">Localidad o yacimiento <span class="req">*</span></label><input type="text" id="urbanizaciones-propuesta-locality" name="locality" maxlength="120" required autocomplete="address-level2" aria-describedby="urbanizaciones-propuesta-locality-err" /><span class="cf-err" id="urbanizaciones-propuesta-locality-err" data-err-for="urbanizaciones-propuesta-locality" aria-live="polite"></span></div></div><div class="cf-row"><div class="cf-field"><label for="urbanizaciones-propuesta-activity">Actividad de la empresa <span class="req">*</span></label><select id="urbanizaciones-propuesta-activity" name="activity" required aria-describedby="urbanizaciones-propuesta-activity-err"><option value="">Seleccionar…</option><option value="Energía / petróleo y gas">Energía / petróleo y gas</option><option value="Minería">Minería</option><option value="Construcción e infraestructura">Construcción e infraestructura</option><option value="Turismo y desarrollos">Turismo y desarrollos</option><option value="Otra">Otra</option></select><span class="cf-err" id="urbanizaciones-propuesta-activity-err" data-err-for="urbanizaciones-propuesta-activity" aria-live="polite"></span></div><div class="cf-field"><label for="urbanizaciones-propuesta-capacity">Capacidad de alojamiento <span class="req">*</span></label><select id="urbanizaciones-propuesta-capacity" name="capacity" required aria-describedby="urbanizaciones-propuesta-capacity-err"><option value="">Seleccionar…</option><option value="Hasta 50 personas">Hasta 50 personas</option><option value="51 a 100 personas">51 a 100 personas</option><option value="101 a 300 personas">101 a 300 personas</option><option value="Más de 300 personas">Más de 300 personas</option><option value="A definir">A definir</option></select><span class="cf-err" id="urbanizaciones-propuesta-capacity-err" data-err-for="urbanizaciones-propuesta-capacity" aria-live="polite"></span></div></div><div class="cf-field"><label for="urbanizaciones-propuesta-timeframe">Fecha estimada de implementación <span class="opt">(opcional)</span></label><input type="month" id="urbanizaciones-propuesta-timeframe" name="timeframe" maxlength="120" aria-describedby="urbanizaciones-propuesta-timeframe-err" /><span class="cf-err" id="urbanizaciones-propuesta-timeframe-err" data-err-for="urbanizaciones-propuesta-timeframe" aria-live="polite"></span></div><div class="cf-field cf-full"><label for="urbanizaciones-propuesta-message">Necesidades adicionales <span class="opt">(opcional)</span></label><textarea id="urbanizaciones-propuesta-message" name="message" rows="3" maxlength="1000" placeholder="Comedor, oficinas, sanitarios, redes de servicios, etapas, accesos…"></textarea><span class="cf-err" id="urbanizaciones-propuesta-message-err" data-err-for="urbanizaciones-propuesta-message" aria-live="polite"></span></div>
   <div class="cf-final">
     <div class="cf-consent"><input type="checkbox" id="urbanizaciones-propuesta-consent" name="consent" required aria-describedby="urbanizaciones-propuesta-consent-err" /><label for="urbanizaciones-propuesta-consent">Acepto que PRIC HOUSE guarde estos datos para responder mi consulta, según la <a href="/privacidad/">Política de privacidad</a>.</label></div>
     <span class="cf-err" id="urbanizaciones-propuesta-consent-err" data-err-for="urbanizaciones-propuesta-consent" aria-live="polite"></span>
-    <div class="cf-actions"><button type="submit" class="btn-primary">Solicitar propuesta técnica</button></div>
+    <div class="cf-actions"><button type="submit" class="btn-primary btn-block">Solicitar propuesta técnica <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
   </div>
   <div class="lead-result" role="status" tabindex="-1" hidden></div>
   <noscript><p class="cf-note">Este formulario necesita JavaScript. Escribinos por <a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20hacer%20una%20consulta.">WhatsApp</a> o a info@prichouse.com.</p></noscript>
-</form>
+</form></div>
   </div>
 </section>
 </main>
@@ -163,7 +171,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <div class="lg"><span class="logo-plate"><img src="/imagenes/opt/logo-pric-house-ui.webp" alt="" width="20" height="24" loading="lazy" /></span><span class="t">PRIC HOUSE</span></div>
-        <p>Soluciones modulares para cada proyecto, con el respaldo de PRIC Construcciones.</p>
+        <p>Arquitectura modular para personas, empresas y proyectos, con el respaldo de PRIC Construcciones.</p>
       </div>
       <div class="foot-col"><p class="foot-h">Viviendas</p><ul>
         <li><a href="/civil/">Modelos y precios</a></li><li><a href="/civil/comparador/">Comparador</a></li><li><a href="/civil/configurador/">Configurador</a></li></ul></div>
@@ -177,12 +185,12 @@
         <li><a href="/privacidad/">Política de privacidad</a></li>
         <li><a href="#" data-cookie-settings>Configurar cookies</a></li></ul></div>
     </div>
-    <div class="foot-legal"><span>© 2026 PRIC HOUSE · PRIC Construcciones · Todos los derechos reservados</span><span>Córdoba, Argentina</span></div>
+    <div class="foot-legal"><span>© 2026 PRIC HOUSE · PRIC Construcciones · Todos los derechos reservados</span><span>Viviendas · Emprendimientos y empresas · Urbanizaciones</span></div>
   </div>
 </footer>
 <div class="fab-bar" data-fab>
   <a class="fab-wa" href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20una%20propuesta%20para%20un%20campamento%20o%20urbanizaci%C3%B3n%20modular." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></a>
 </div>
-<button type="button" class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
+<button type="button" class="back-top" id="backTop" aria-label="Volver arriba"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
 </body>
 </html>

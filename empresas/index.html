@@ -27,13 +27,14 @@
 <link rel="apple-touch-icon" href="/imagenes/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@500;600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@500;600&family=Inter:wght@400;500;600&display=swap" /></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" /></noscript>
 
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="stylesheet" href="/assets/css/base.css?v=2876990e" />
-<link rel="stylesheet" href="/assets/css/site.css?v=9959a1d4" />
+<link rel="stylesheet" href="/assets/css/site.css?v=3b0f54d8" />
 <script src="/js/analytics.js?v=6adc1687"></script>
-<script src="/assets/js/site.js?v=90a1e975" defer></script>
+<script src="/assets/js/site.js?v=b9736955" defer></script>
 
 </head>
 <body class="" data-overlay >
@@ -49,36 +50,38 @@
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="mm-backdrop" data-mclose></div>
   <div class="mm-panel">
-    <div class="mm-head"><span class="mm-title">Menú</span><button class="mm-close" type="button" aria-label="Cerrar menú" data-mclose>✕</button></div>
+    <div class="mm-head"><span class="mm-title">Menú</span><button class="mm-close" type="button" aria-label="Cerrar menú" data-mclose><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <nav class="mm-links" aria-label="Navegación móvil"><a href="/" data-mclose>Inicio</a><a href="/civil/" data-mclose>Viviendas</a><a href="/empresas/" aria-current="page" data-mclose>Emprendimientos y empresas</a><a href="/urbanizaciones/" data-mclose>Urbanizaciones</a><a href="/#nosotros" data-mclose>Nosotros</a><a href="/#contacto" data-mclose>Contacto</a></nav>
-    <div class="mm-actions"><a href="#cotizar" class="btn-primary btn-block" data-mclose>Solicitar cotización</a></div>
+    <div class="mm-actions"><a href="#cotizar" class="btn-primary btn-block" data-mclose>Solicitar cotización <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     <div class="mm-foot"><a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp: +54 9 351 214-2900</a><a href="mailto:info@prichouse.com">info@prichouse.com</a></div>
   </div>
 </div>
 <main id="main">
 
 
-<section class="hero-x " id="top">
-  <div class="hero-x-media"><img src="/imagenes/hero/imagen-hero-4-desktop.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async" /></div>
-  <div class="wrap hero-x-content">
-    <h1>Arquitectura modular para tu proyecto.</h1>
+<section class="hero hero--page has-attrs " id="top">
+  <div class="hero-visual"><div class="hero-bg"></div><img src="/imagenes/hero/imagen-hero-4-desktop.webp" alt="" width="1672" height="941" class="hero-photo" fetchpriority="high" decoding="async" /><div class="hero-grid"></div><div class="hero-vignette"></div></div>
+  <div class="hero-content">
+    <span class="hero-meta"><span class="dot"></span> Emprendimientos y empresas</span>
+    <h1>Arquitectura modular para <span class="accent">tu proyecto</span>.</h1>
     <p class="sub">Planificamos, trasladamos e instalamos espacios para empresas, inversores y desarrolladores en todo el país.</p>
-    <div class="hero-x-cta"><a href="#configuraciones" class="btn-primary" >Ver configuraciones</a></div>
+    <div class="hero-cta"><a href="#configuraciones" class="btn-primary" >Ver configuraciones <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     
   </div>
+  <div class="hero-attrs"><div class="hero-attr"><div class="n">01</div><div class="t">Planificación</div></div><div class="hero-attr"><div class="n">02</div><div class="t">Traslado</div></div><div class="hero-attr"><div class="n">03</div><div class="t">Instalación</div></div><div class="hero-attr"><div class="n">04</div><div class="t">Proyectos a medida</div></div></div>
 </section>
 
 <section class="lines" id="configuraciones">
   <div class="wrap">
-    <header class="section-intro"><h2 class="h2" >¿Qué tipo de espacio necesitás?</h2><p>Dos líneas que pueden combinarse dentro de un mismo proyecto.</p></header>
-    <div class="lines-grid"><article class="line-card">
+    <header class="section-intro reveal"><div class="head"><span class="eyebrow"><span class="technical-line"></span>Configuraciones</span><h2 class="display-title h2">¿Qué tipo de <span class="accent">espacio</span> necesitás?</h2></div><p>Dos líneas que pueden combinarse dentro de un mismo proyecto.</p></header>
+    <div class="lines-grid reveal delay-1"><article class="line-card on-dark">
       <div class="media-frame"><img src="/imagenes/opt/caso-turismo-cordoba.webp" srcset="/imagenes/r/opt-caso-turismo-cordoba-480.webp 480w, /imagenes/r/opt-caso-turismo-cordoba-800.webp 800w, /imagenes/opt/caso-turismo-cordoba.webp 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="Unidades de alojamiento modular integradas al paisaje (render conceptual)" width="1600" height="900" style="object-position:70% 60%" loading="lazy" decoding="async" /></div>
-      <h3>Viviendas modulares</h3><p>Alojamiento de personal, turismo, desarrollos inmobiliarios y renta.</p>
-      <div class="line-card-foot"><span class="from">Desde <b>USD 25.100</b></span><button type="button" class="btn-line-dark" data-toggle="housing" aria-controls="housing" aria-expanded="false">Ver configuraciones</button></div>
-    </article><article class="line-card">
+      <div class="line-card-body"><span class="vp-line"></span><h3>Viviendas modulares</h3><p>Alojamiento de personal, turismo, desarrollos inmobiliarios y renta.</p>
+      <div class="line-card-foot"><span class="from">Desde <b>USD 25.100</b></span><button type="button" class="btn-pill" data-toggle="housing" aria-controls="housing" aria-expanded="false">Ver configuraciones</button></div></div>
+    </article><article class="line-card on-dark">
       <div class="media-frame"><img src="/imagenes/aplicaciones/gastronomia-salon.jpg" srcset="/imagenes/r/aplicaciones-gastronomia-salon-480.webp 480w, /imagenes/r/aplicaciones-gastronomia-salon-800.webp 800w, /imagenes/aplicaciones/gastronomia-salon.jpg 1536w" sizes="(max-width:860px) 100vw, 50vw" alt="Salón modular con paños vidriados y mesas exteriores de noche (render conceptual)" width="1536" height="717" loading="lazy" decoding="async" /></div>
-      <h3>Espacios comunes y Salones de Usos Múltiples</h3><p>Gastronomía, oficinas, recepción, espacios sociales y comerciales.</p>
-      <div class="line-card-foot"><span class="from">Desde <b>USD 22.900</b></span><button type="button" class="btn-line-dark" data-toggle="multipurpose" aria-controls="multipurpose" aria-expanded="false">Ver configuraciones</button></div>
+      <div class="line-card-body"><span class="vp-line"></span><h3>Espacios comunes y Salones de Usos Múltiples</h3><p>Gastronomía, oficinas, recepción, espacios sociales y comerciales.</p>
+      <div class="line-card-foot"><span class="from">Desde <b>USD 22.900</b></span><button type="button" class="btn-pill" data-toggle="multipurpose" aria-controls="multipurpose" aria-expanded="false">Ver configuraciones</button></div></div>
     </article></div>
   </div>
   <div class="line-panel" id="housing" data-picker data-panel>
@@ -88,7 +91,7 @@
         <h3>Viviendas modulares</h3>
         <fieldset class="seg"><legend>Superficie</legend><div><label><input type="radio" name="e-housing-surface" data-opt="surface" value="37" checked /><span>37 m²</span></label><label><input type="radio" name="e-housing-surface" data-opt="surface" value="74" /><span>74 m²</span></label></div></fieldset><fieldset class="seg"><legend>Versión</legend><div><label><input type="radio" name="e-housing-tier" data-opt="tier" value="standard" checked /><span>Standard</span></label><label><input type="radio" name="e-housing-tier" data-opt="tier" value="deluxe" /><span>Deluxe</span></label></div></fieldset><fieldset class="seg"><legend>Galería y cubierta</legend><div><label><input type="radio" name="e-housing-gallery" data-opt="gallery" value="no" checked /><span>Sin galería</span></label><label><input type="radio" name="e-housing-gallery" data-opt="gallery" value="si" /><span>Con galería</span></label></div></fieldset>
         <p class="price" data-out="price" aria-live="polite">USD 25.100</p>
-        <a href="#cotizar" class="btn-primary" data-link="quote" data-set-model="37 m² Standard">Cotizar esta configuración</a>
+        <a href="#cotizar" class="btn-primary" data-link="quote" data-set-model="37 m² Standard">Cotizar esta configuración <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20vivienda%20modular%2037%20m%C2%B2%20Standard." class="wa-link" target="_blank" rel="noopener" data-link="wa" data-track="model_inquiry" data-model-value="25100" data-model-name="Vivienda 37 m² Standard" data-model-size="37" data-model-version="standard" data-has-gallery="no"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>Consultar por WhatsApp</span></a>
         <p class="fine">Precio por la unidad en USD. Traslado, instalación, bases y conexiones se cotizan aparte.</p>
         <details class="all-prices"><summary>Ver las ocho configuraciones</summary><table class="matrix"><caption class="sr-only">Precios: Viviendas modulares</caption><thead><tr><th scope="col">Versión</th><th scope="col">37 m²</th><th scope="col">74 m²</th></tr></thead><tbody><tr><th scope="row">Standard</th><td><a href="/civil/modelos/37-m2-standard/">USD 25.100</a></td><td><a href="/civil/modelos/74-m2-standard/">USD 45.800</a></td></tr><tr><th scope="row">Standard con galería</th><td><a href="/civil/modelos/37-m2-standard-galeria/">USD 28.900</a></td><td><a href="/civil/modelos/74-m2-standard-galeria/">USD 51.300</a></td></tr><tr><th scope="row">Deluxe</th><td><a href="/civil/modelos/37-m2-deluxe/">USD 27.600</a></td><td><a href="/civil/modelos/74-m2-deluxe/">USD 49.700</a></td></tr><tr><th scope="row">Deluxe con galería</th><td><a href="/civil/modelos/37-m2-deluxe-galeria/">USD 31.500</a></td><td><a href="/civil/modelos/74-m2-deluxe-galeria/">USD 55.300</a></td></tr></tbody></table></details>
@@ -102,7 +105,7 @@
         <h3>Espacios comunes y Salones de Usos Múltiples</h3>
         <fieldset class="seg"><legend>Superficie</legend><div><label><input type="radio" name="e-multipurpose-surface" data-opt="surface" value="37" checked /><span>37 m²</span></label><label><input type="radio" name="e-multipurpose-surface" data-opt="surface" value="74" /><span>74 m²</span></label></div></fieldset><fieldset class="seg"><legend>Versión</legend><div><label><input type="radio" name="e-multipurpose-tier" data-opt="tier" value="standard" checked /><span>Standard</span></label><label><input type="radio" name="e-multipurpose-tier" data-opt="tier" value="deluxe" /><span>Deluxe</span></label></div></fieldset><fieldset class="seg"><legend>Galería y cubierta</legend><div><label><input type="radio" name="e-multipurpose-gallery" data-opt="gallery" value="no" checked /><span>Sin galería</span></label><label><input type="radio" name="e-multipurpose-gallery" data-opt="gallery" value="si" /><span>Con galería</span></label></div></fieldset>
         <p class="price" data-out="price" aria-live="polite">USD 22.900</p>
-        <a href="#cotizar" class="btn-primary" data-link="quote" data-set-model="SUM 37 m² Standard">Cotizar esta configuración</a>
+        <a href="#cotizar" class="btn-primary" data-link="quote" data-set-model="SUM 37 m² Standard">Cotizar esta configuración <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Sal%C3%B3n%20de%20Espacios%20M%C3%BAltiples%20de%2037%20m%C2%B2%20Standard." class="wa-link" target="_blank" rel="noopener" data-link="wa" data-track="model_inquiry" data-model-value="22900" data-model-name="SUM 37 m² Standard" data-model-size="37" data-model-version="standard" data-has-gallery="no"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>Consultar por WhatsApp</span></a>
         <p class="fine">Precio por la unidad en USD. Traslado, instalación, bases y conexiones se cotizan aparte.</p>
         <details class="all-prices"><summary>Ver las ocho configuraciones</summary><table class="matrix"><caption class="sr-only">Precios: Espacios comunes y Salones de Usos Múltiples</caption><thead><tr><th scope="col">Versión</th><th scope="col">37 m²</th><th scope="col">74 m²</th></tr></thead><tbody><tr><th scope="row">Standard</th><td>USD 22.900</td><td>USD 42.300</td></tr><tr><th scope="row">Standard con galería</th><td>USD 26.600</td><td>USD 47.900</td></tr><tr><th scope="row">Deluxe</th><td>USD 24.900</td><td>USD 45.300</td></tr><tr><th scope="row">Deluxe con galería</th><td>USD 28.700</td><td>USD 50.800</td></tr></tbody></table></details>
@@ -112,9 +115,9 @@
   </div>
 </section>
 
-<section class="apps" id="aplicaciones">
+<section class="apps on-dark" id="aplicaciones">
   <div class="wrap">
-    <header class="section-intro"><h2 class="h2" >Un sistema, muchas formas de usarlo.</h2><p>Renders ilustrativos de aplicaciones posibles.</p></header>
+    <header class="section-intro reveal"><div class="head"><span class="eyebrow"><span class="technical-line"></span>Aplicaciones ilustrativas</span><h2 class="display-title h2">Un sistema, <span class="accent">muchas formas</span> de usarlo.</h2></div><p>Renders ilustrativos de aplicaciones posibles.</p></header>
     <div class="apps-grid"><a class="app app--wide" href="/empresas/gastronomia/">
       <img src="/imagenes/aplicaciones/gastronomia-cafeteria-modular.webp" srcset="/imagenes/r/aplicaciones-gastronomia-cafeteria-modular-480.webp 480w, /imagenes/r/aplicaciones-gastronomia-cafeteria-modular-800.webp 800w, /imagenes/aplicaciones/gastronomia-cafeteria-modular.webp 1400w" sizes="(max-width:760px) 100vw, 50vw" alt="Cafetería modular al atardecer (render)" width="1400" height="1050" loading="lazy" decoding="async" />
       <span class="app-text"><b>Gastronomía</b><span>Cafeterías, cantinas y paradores.</span></span></a><a class="app" href="/empresas/deportes/">
@@ -133,55 +136,61 @@
 
 <section class="proceso" id="proceso">
   <div class="wrap">
-    <h2 class="h2" >De la primera conversación a la puesta en marcha.</h2>
-    <ol class="steps"><li><h3>Relevamiento</h3><p>Ubicación, uso, capacidad y necesidades.</p></li><li><h3>Configuración</h3><p>Unidades, distribución y alcance.</p></li><li><h3>Logística</h3><p>Accesos, transporte y cronograma.</p></li><li><h3>Instalación</h3><p>Montaje y puesta en funcionamiento coordinada.</p></li></ol>
+    <div class="section-head reveal"><div class="head"><span class="eyebrow"><span class="technical-line"></span>Cómo trabajamos</span><h2 class="display-title h2">De la primera conversación a la <span class="accent-ink">puesta en marcha</span>.</h2></div></div>
+    <ol class="timeline reveal delay-1"><li class="timeline-step"><span class="n">01</span><h3>Relevamiento</h3><p>Ubicación, uso, capacidad y necesidades.</p></li><li class="timeline-step"><span class="n">02</span><h3>Configuración</h3><p>Unidades, distribución y alcance.</p></li><li class="timeline-step"><span class="n">03</span><h3>Logística</h3><p>Accesos, transporte y cronograma.</p></li><li class="timeline-step"><span class="n">04</span><h3>Instalación</h3><p>Montaje y puesta en funcionamiento coordinada.</p></li></ol>
     
   </div>
 </section>
-<section class="respaldo-band" id="respaldo">
-  <div class="wrap respaldo-band-grid">
-    <p class="big"><b>+20</b><span>años de trayectoria de PRIC Construcciones</span></p>
-    <div>
-      <h2 class="h2" >Una solución modular con respaldo constructor.</h2>
-      <p>PRIC Construcciones, la empresa detrás de PRIC HOUSE, lleva más de dos décadas ejecutando proyectos para clientes corporativos.</p>
-      <a href="https://www.pricconstrucciones.com.ar/works.html" class="lnk" target="_blank" rel="noopener noreferrer">Obras de PRIC Construcciones <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<section class="respaldo" id="respaldo">
+  <div class="wrap">
+    <div class="respaldo-grid">
+      <div class="reveal"><div class="respaldo-num">+20<span class="u">años de<br/>trayectoria</span></div></div>
+      <div class="respaldo-text reveal delay-1">
+        <span class="eyebrow"><span class="technical-line"></span>El respaldo</span>
+        <h2 class="display-title h-respaldo">La confianza no empieza con una promesa. Empieza con <span class="accent-ink">experiencia</span>.</h2>
+        <p>PRIC HOUSE está respaldada por PRIC&nbsp;Construcciones, que ejecuta proyectos para clientes corporativos de alto estándar en todo el país.</p>
+        <p>Esa trayectoria te da certeza: del otro lado hay una empresa que ya demostró que cumple.</p>
+        <a href="https://www.pricconstrucciones.com.ar/works.html" class="btn-secondary respaldo-link" target="_blank" rel="noopener noreferrer">Conocé PRIC Construcciones <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="respaldo-media reveal delay-2"><div class="media-frame media-frame--4-5"><img src="/imagenes/opt/instalacion-grua-lateral.webp" srcset="/imagenes/r/opt-instalacion-grua-lateral-480.webp 480w, /imagenes/r/opt-instalacion-grua-lateral-800.webp 800w, /imagenes/opt/instalacion-grua-lateral.webp 1164w" sizes="(max-width:760px) 100vw, 50vw" alt="Módulo descendiendo con grúa sobre sus bases, con operarios guiando la instalación" width="1164" height="1600" loading="lazy" decoding="async" /></div></div>
     </div>
   </div>
 </section>
-<section class="clientes" aria-labelledby="clientes-title">
+<section class="clientes">
   <div class="wrap">
-    <h2 class="clientes-title" id="clientes-title">Clientes de PRIC Construcciones</h2>
-    <div class="marquee"><div class="marquee-track"><span class="cliente-item"><img src="/imagenes/logo-aeropuertos-argentina.svg" alt="Logo Aeropuertos Argentina" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-assist-card.png" alt="Logo Assist Card" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-cnh-industrial.svg" alt="Logo CNH Industrial" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-yenny.png" alt="Logo Yenny" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-shopgallery.png" alt="Logo ShopGallery" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-sullair.svg" alt="Logo Sullair" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-andrea-nahas.png" alt="Logo Andrea Nahás" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-dufry.svg" alt="Logo Dufry" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-farmacias-red.png" alt="Logo Farmacias Red" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-eana.png" alt="Logo EANA" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-tostado-cafe-club.png" alt="Logo Tostado Café Club" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-aeropuertos-argentina.svg" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-assist-card.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-cnh-industrial.svg" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-yenny.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-shopgallery.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-sullair.svg" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-andrea-nahas.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-dufry.svg" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-farmacias-red.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-eana.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-tostado-cafe-club.png" alt="" loading="lazy" decoding="async" /></span></div></div>
+    <div class="section-head center reveal on-dark"><div class="head"><span class="eyebrow"><span class="technical-line"></span>Experiencia</span><h2 class="display-title h2">Trayectoria construida junto a <span class="accent">clientes exigentes</span>.</h2></div></div>
+    <div class="marquee" aria-label="Clientes de PRIC Construcciones"><div class="marquee-track"><span class="cliente-item"><img src="/imagenes/logo-aeropuertos-argentina.svg" alt="Logo Aeropuertos Argentina" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-assist-card.png" alt="Logo Assist Card" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-cnh-industrial.svg" alt="Logo CNH Industrial" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-yenny.png" alt="Logo Yenny" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-shopgallery.png" alt="Logo ShopGallery" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-sullair.svg" alt="Logo Sullair" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-andrea-nahas.png" alt="Logo Andrea Nahás" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-dufry.svg" alt="Logo Dufry" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-farmacias-red.png" alt="Logo Farmacias Red" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-eana.png" alt="Logo EANA" loading="lazy" decoding="async" /></span><span class="cliente-item"><img src="/imagenes/logo-tostado-cafe-club.png" alt="Logo Tostado Café Club" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-aeropuertos-argentina.svg" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-assist-card.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-cnh-industrial.svg" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-yenny.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-shopgallery.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-sullair.svg" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-andrea-nahas.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-dufry.svg" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-farmacias-red.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-eana.png" alt="" loading="lazy" decoding="async" /></span><span class="cliente-item" aria-hidden="true"><img src="/imagenes/logo-tostado-cafe-club.png" alt="" loading="lazy" decoding="async" /></span></div></div>
+    <p class="clientes-note">Parte de la cartera de clientes de PRIC Construcciones, la empresa detrás de PRIC HOUSE.</p>
   </div>
 </section>
 <section class="faq" id="faq">
   <div class="wrap faq-grid">
-    <h2 class="h2" >Preguntas frecuentes</h2>
+    <div class="head"><span class="eyebrow"><span class="technical-line"></span>Antes de decidir</span><h2 class="display-title h2">Preguntas <span class="accent">frecuentes</span></h2></div>
     <div class="faq-list"><details class="faq-item"><summary class="faq-q"><span>¿Qué datos necesitan para preparar una propuesta?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a"><p>Ubicación, uso previsto, cantidad aproximada de personas o unidades, plazo deseado y cómo se accede al lugar.</p></div></details><details class="faq-item"><summary class="faq-q"><span>¿Los precios publicados incluyen traslado e instalación?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a"><p>Los precios corresponden a la unidad. Traslado, instalación, bases y conexiones se cotizan según el proyecto y su ubicación.</p></div></details><details class="faq-item"><summary class="faq-q"><span>¿Se puede ampliar más adelante?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a"><p>El sistema modular permite planificar el proyecto por etapas y sumar unidades a medida que la operación crece. La viabilidad de cada ampliación se evalúa en la propuesta.</p></div></details><details class="faq-item"><summary class="faq-q"><span>¿Ofrecen financiación?</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a"><p>No ofrecemos financiación crediticia. Las condiciones de pago se acuerdan y se detallan en cada propuesta.</p></div></details></div>
   </div>
 </section>
-<section class="contacto" id="cotizar">
+<section class="contacto on-dark" id="cotizar">
   <div class="wrap contacto-grid">
-    <div class="contacto-side">
-      <h2 class="h2" >Contanos tu proyecto.</h2>
+    <div class="contacto-side reveal">
+      <div class="head"><span class="eyebrow"><span class="technical-line"></span>Hablemos</span><h2 class="display-title h2">Contanos tu proyecto.</h2></div>
       <p>Con los datos principales definimos configuración, logística y alcance.</p>
-      <div class="contacto-quick">
-        <p>¿Preferís una respuesta rápida?</p>
-        <a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20conversar%20sobre%20una%20soluci%C3%B3n%20modular%20para%20mi%20empresa." class="wa-link" target="_blank" rel="noopener" ><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>Escribinos por WhatsApp</span></a>
+      <div class="contacto-alt">
+        <a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20conversar%20sobre%20una%20soluci%C3%B3n%20modular%20para%20mi%20empresa." target="_blank" rel="noopener">WhatsApp: +54 9 351 214-2900</a>
         <a href="mailto:info@prichouse.com">info@prichouse.com</a>
+        <span>Córdoba, Argentina — operamos en todo el país</span>
       </div>
     </div>
-    <form class="cf lead-form" id="empresas-propuesta" data-lead-form data-form-id="empresas_propuesta" data-vertical="empresas" novalidate>
+    <div class="reveal delay-1"><form class="cf lead-form" id="empresas-propuesta" data-lead-form data-form-id="empresas_propuesta" data-vertical="empresas" novalidate>
   <div class="hp" aria-hidden="true"><label>No completar este campo<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
   <input type="hidden" name="model" value="" /><p class="cf-chosen" data-chosen hidden></p><div class="cf-row"><div class="cf-field"><label for="empresas-propuesta-name">Nombre y apellido <span class="req">*</span></label><input type="text" id="empresas-propuesta-name" name="name" maxlength="120" required autocomplete="name" aria-describedby="empresas-propuesta-name-err" /><span class="cf-err" id="empresas-propuesta-name-err" data-err-for="empresas-propuesta-name" aria-live="polite"></span></div><div class="cf-field"><label for="empresas-propuesta-company">Empresa o emprendimiento <span class="req">*</span></label><input type="text" id="empresas-propuesta-company" name="company" maxlength="120" required autocomplete="organization" aria-describedby="empresas-propuesta-company-err" /><span class="cf-err" id="empresas-propuesta-company-err" data-err-for="empresas-propuesta-company" aria-live="polite"></span></div></div><div class="cf-row"><div class="cf-field"><label for="empresas-propuesta-phone">Teléfono / WhatsApp <span class="req">*</span></label><input type="tel" id="empresas-propuesta-phone" name="phone" maxlength="40" required autocomplete="tel" aria-describedby="empresas-propuesta-phone-err" inputmode="tel" /><span class="cf-err" id="empresas-propuesta-phone-err" data-err-for="empresas-propuesta-phone" aria-live="polite"></span></div><div class="cf-field"><label for="empresas-propuesta-email">Email <span class="opt">(opcional)</span></label><input type="email" id="empresas-propuesta-email" name="email" maxlength="160" autocomplete="email" aria-describedby="empresas-propuesta-email-err" /><span class="cf-err" id="empresas-propuesta-email-err" data-err-for="empresas-propuesta-email" aria-live="polite"></span></div></div><div class="cf-row"><div class="cf-field"><label for="empresas-propuesta-province">Provincia <span class="req">*</span></label><select id="empresas-propuesta-province" name="province" required aria-describedby="empresas-propuesta-province-err"><option value="">Seleccionar…</option><option value="Buenos Aires">Buenos Aires</option><option value="Ciudad Autónoma de Buenos Aires">Ciudad Autónoma de Buenos Aires</option><option value="Catamarca">Catamarca</option><option value="Chaco">Chaco</option><option value="Chubut">Chubut</option><option value="Córdoba">Córdoba</option><option value="Corrientes">Corrientes</option><option value="Entre Ríos">Entre Ríos</option><option value="Formosa">Formosa</option><option value="Jujuy">Jujuy</option><option value="La Pampa">La Pampa</option><option value="La Rioja">La Rioja</option><option value="Mendoza">Mendoza</option><option value="Misiones">Misiones</option><option value="Neuquén">Neuquén</option><option value="Río Negro">Río Negro</option><option value="Salta">Salta</option><option value="San Juan">San Juan</option><option value="San Luis">San Luis</option><option value="Santa Cruz">Santa Cruz</option><option value="Santa Fe">Santa Fe</option><option value="Santiago del Estero">Santiago del Estero</option><option value="Tierra del Fuego">Tierra del Fuego</option><option value="Tucumán">Tucumán</option></select><span class="cf-err" id="empresas-propuesta-province-err" data-err-for="empresas-propuesta-province" aria-live="polite"></span></div><div class="cf-field"><label for="empresas-propuesta-locality">Localidad <span class="opt">(opcional)</span></label><input type="text" id="empresas-propuesta-locality" name="locality" maxlength="120" autocomplete="address-level2" aria-describedby="empresas-propuesta-locality-err" /><span class="cf-err" id="empresas-propuesta-locality-err" data-err-for="empresas-propuesta-locality" aria-live="polite"></span></div></div><div class="cf-row"><div class="cf-field"><label for="empresas-propuesta-type">Tipo de proyecto <span class="req">*</span></label><select id="empresas-propuesta-type" name="project_type" required aria-describedby="empresas-propuesta-type-err"><option value="">Seleccionar…</option><option value="Cafetería / gastronomía">Cafetería / gastronomía</option><option value="Complejo deportivo">Complejo deportivo</option><option value="Turismo / bodegas / viñedos">Turismo / bodegas / viñedos</option><option value="Oficinas / administración">Oficinas / administración</option><option value="Espacios industriales">Espacios industriales</option><option value="Otro">Otro</option></select><span class="cf-err" id="empresas-propuesta-type-err" data-err-for="empresas-propuesta-type" aria-live="polite"></span></div><div class="cf-field"><label for="empresas-propuesta-timeframe">¿En qué plazo estimás hacerlo? <span class="opt">(opcional)</span></label><select id="empresas-propuesta-timeframe" name="timeframe" aria-describedby="empresas-propuesta-timeframe-err"><option value="">Seleccionar…</option><option value="Lo antes posible">Lo antes posible</option><option value="En 1 a 3 meses">En 1 a 3 meses</option><option value="En 3 a 6 meses">En 3 a 6 meses</option><option value="En más de 6 meses">En más de 6 meses</option><option value="Todavía no lo sé">Todavía no lo sé</option></select><span class="cf-err" id="empresas-propuesta-timeframe-err" data-err-for="empresas-propuesta-timeframe" aria-live="polite"></span></div></div><div class="cf-field cf-full"><label for="empresas-propuesta-message">¿Qué necesitás resolver? <span class="opt">(opcional)</span></label><textarea id="empresas-propuesta-message" name="message" rows="3" maxlength="1000" placeholder="Uso, cantidad de personas o unidades, plazos, accesos al lugar…"></textarea><span class="cf-err" id="empresas-propuesta-message-err" data-err-for="empresas-propuesta-message" aria-live="polite"></span></div>
   <div class="cf-final">
     <div class="cf-consent"><input type="checkbox" id="empresas-propuesta-consent" name="consent" required aria-describedby="empresas-propuesta-consent-err" /><label for="empresas-propuesta-consent">Acepto que PRIC HOUSE guarde estos datos para responder mi consulta, según la <a href="/privacidad/">Política de privacidad</a>.</label></div>
     <span class="cf-err" id="empresas-propuesta-consent-err" data-err-for="empresas-propuesta-consent" aria-live="polite"></span>
-    <div class="cf-actions"><button type="submit" class="btn-primary">Solicitar propuesta</button></div>
+    <div class="cf-actions"><button type="submit" class="btn-primary btn-block">Solicitar propuesta <span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
   </div>
   <div class="lead-result" role="status" tabindex="-1" hidden></div>
   <noscript><p class="cf-note">Este formulario necesita JavaScript. Escribinos por <a href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20hacer%20una%20consulta.">WhatsApp</a> o a info@prichouse.com.</p></noscript>
-</form>
+</form></div>
   </div>
 </section>
 </main>
@@ -190,7 +199,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <div class="lg"><span class="logo-plate"><img src="/imagenes/opt/logo-pric-house-ui.webp" alt="" width="20" height="24" loading="lazy" /></span><span class="t">PRIC HOUSE</span></div>
-        <p>Soluciones modulares para cada proyecto, con el respaldo de PRIC Construcciones.</p>
+        <p>Arquitectura modular para personas, empresas y proyectos, con el respaldo de PRIC Construcciones.</p>
       </div>
       <div class="foot-col"><p class="foot-h">Viviendas</p><ul>
         <li><a href="/civil/">Modelos y precios</a></li><li><a href="/civil/comparador/">Comparador</a></li><li><a href="/civil/configurador/">Configurador</a></li></ul></div>
@@ -204,12 +213,12 @@
         <li><a href="/privacidad/">Política de privacidad</a></li>
         <li><a href="#" data-cookie-settings>Configurar cookies</a></li></ul></div>
     </div>
-    <div class="foot-legal"><span>© 2026 PRIC HOUSE · PRIC Construcciones · Todos los derechos reservados</span><span>Córdoba, Argentina</span></div>
+    <div class="foot-legal"><span>© 2026 PRIC HOUSE · PRIC Construcciones · Todos los derechos reservados</span><span>Viviendas · Emprendimientos y empresas · Urbanizaciones</span></div>
   </div>
 </footer>
 <div class="fab-bar" data-fab>
   <a class="fab-wa" href="https://wa.me/5493512142900?text=Hola%20PRIC%20HOUSE%2C%20quiero%20conversar%20sobre%20una%20soluci%C3%B3n%20modular%20para%20mi%20empresa." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></a>
 </div>
-<button type="button" class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
+<button type="button" class="back-top" id="backTop" aria-label="Volver arriba"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
 </body>
 </html>

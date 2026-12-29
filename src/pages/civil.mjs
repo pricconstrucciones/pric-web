@@ -45,25 +45,27 @@ function family(surface, i) {
 export function civilPage() {
   const body = `
 ${h.heroPage({
-    cls: 'hero-x--civil',
-    title: 'La casa que soñás, en el lugar que elegiste.',
+    cls: 'hero--civil',
+    meta: 'Viviendas modulares',
+    title: 'La casa que <span class="accent">soñás</span>, en el lugar que elegiste.',
     sub: `Viviendas modulares de 37 y 74 m² desde ${usd(minPrice(HOUSES))}.`,
-    ctas: `${h.btn('#modelos', 'Ver modelos')}<a class="btn-line" href="/civil/configurador/">Configurar mi vivienda</a>`,
+    ctas: `${h.btn('#modelos', 'Ver modelos')}<a class="btn-secondary" href="/civil/configurador/">Configurar mi vivienda ${h.ARROW}</a>`,
     img: { src: '/imagenes/hero/civil-hero-desktop.webp', alt: '', w: 1672, h: 941 },
     note: QUOTE_NOTE,
+    attrs: ['Arquitectura modular', '37 y 74 m²', 'Traslado', 'Instalación'],
   })}
 
 <section class="families" id="modelos">
   <div class="wrap">
-    <header class="section-intro">${h.head2('Dos casas, a tu manera.')}<p>Elegí la superficie. Después, la versión y si querés sumar galería y cubierta.</p></header>
+    <header class="section-intro reveal">${h.head2('Dos casas, <span class="accent">a tu manera</span>.', 'Modelos')}<p>Elegí la superficie. Después, la versión y si querés sumar galería y cubierta.</p></header>
     ${SURFACES.map(family).join('')}
     <p class="section-links">${h.link('/civil/comparador/', 'Comparar modelos')}${h.link('#cotizar', 'Consultar un proyecto a medida')}</p>
   </div>
 </section>
 
-<section class="photos" id="galeria">
+<section class="photos on-dark" id="galeria">
   <div class="wrap">
-    <header class="section-intro">${h.head2('Del taller al terreno.')}<p>Fotografías de traslado, montaje y unidades.</p></header>
+    <header class="section-intro reveal">${h.head2('Del taller <span class="accent">al terreno</span>.', 'Fotografías reales')}<p>Fotografías de traslado, montaje y unidades.</p></header>
     ${h.gallery([
       { type: 'image', src: '/imagenes/opt/instalacion-grua-traslado.webp', alt: 'Fotografía de un camión con hidrogrúa descargando una unidad plegada', w: 1200, h: 1600, caption: 'Traslado' },
       { type: 'image', src: '/imagenes/opt/instalacion-grua-lateral.webp', alt: 'Fotografía de operarios guiando una unidad suspendida por la grúa', w: 1164, h: 1600, caption: 'Instalación' },
@@ -72,7 +74,7 @@ ${h.heroPage({
   </div>
 </section>
 
-${h.timeline(STEPS, 'De la primera consulta a tu casa instalada.', PAYMENT)}
+${h.timeline(STEPS, 'De la primera consulta a tu <span class="accent-ink">casa instalada</span>.', PAYMENT)}
 ${h.faqBlock(FAQ_VIVIENDAS)}
 ${quote(h.leadForm({ kind: 'vivienda', formId: 'civil_cotizacion' }))}`;
 
@@ -109,7 +111,7 @@ export function modelPage(m) {
 <section class="product">
   <div class="wrap product-grid">
     <figure class="pk-figure${m.images.length ? '' : ' is-ref'}">${h.image(v, { sizes: '(max-width:980px) 100vw, 64vw', eager: true })}<figcaption>${v.caption}</figcaption></figure>
-    <div class="product-info">
+    <div class="product-info on-dark">
       <p class="product-family">PRIC HOUSE ${m.surface}</p>
       <h1>Casa modular de ${m.surface}&nbsp;m² ${versionLabel(m)}</h1>
       ${switcher(m)}
@@ -124,8 +126,8 @@ export function modelPage(m) {
 <section class="product-body">
   <div class="wrap two-col">
     <div>
-      <h2 class="h2">${m.bedrooms ? 'Dos dormitorios, todo resuelto.' : m.gallery ? 'La casa sigue afuera.' : 'El modelo.'}</h2>
-      <p class="intro">${m.description}</p>
+      <h2 class="display-title h2">${m.bedrooms ? 'Dos dormitorios, todo resuelto.' : m.gallery ? 'La casa sigue afuera.' : 'El modelo.'}</h2>
+      <p class="intro-p">${m.description}</p>
       ${m.features.length ? `<ul class="plain-list">${m.features.map((f) => `<li>${f}</li>`).join('')}</ul>` : ''}
     </div>
     <div>
@@ -160,9 +162,10 @@ ${quote(h.leadForm({ kind: 'vivienda', formId: 'ficha_cotizacion', preset: { mod
 export function comparePage() {
   const data = h.variantData(HOUSES).map((d, i) => ({ ...d, m2: usd(perM2(HOUSES[i])), bedrooms: HOUSES[i].bedrooms, entrance: HOUSES[i].entrance, equipment: HOUSES[i].equipment || null }));
   const body = `
-<section class="tool-head">
+<section class="tool-head on-dark">
   <div class="wrap">
-    <h1>Comparar casas</h1>
+    ${h.eyebrow('Viviendas')}
+    <h1>Comparar <span class="accent">casas</span></h1>
     <p>Elegí qué querés poner frente a frente.</p>
   </div>
 </section>
@@ -201,8 +204,8 @@ export function configuratorPage() {
 <section class="config" data-picker data-configurator>
   <div class="wrap config-grid">
     <div class="config-media">${h.pickerImage(first, '(max-width:980px) 100vw, 64vw', true)}</div>
-    <div class="config-panel">
-      <h1>Configurá tu casa</h1>
+    <div class="config-panel on-dark">
+      <h1>Configurá <span class="accent">tu casa</span></h1>
       ${h.controls('cfg', { surface: true })}
       <div class="config-total" aria-live="polite"><p data-out="name">Vivienda modular ${first.name}</p><p class="price" data-out="price">${first.price}</p></div>
       ${h.btn('#cotizar', 'Solicitar cotización', 'data-cfg-quote')}
@@ -211,7 +214,7 @@ export function configuratorPage() {
     </div>
   </div>
   <div class="wrap config-detail">
-    <p class="intro" data-out="text">${first.text}</p>
+    <p class="intro-p" data-out="text">${first.text}</p>
     <div><ul class="plain-list" data-out="features">${first.features.map((f) => `<li>${f}</li>`).join('')}</ul><p>${h.link(first.url, 'Ver la ficha completa', 'data-link="ficha"')}</p></div>
   </div>
   ${h.pickerData(data)}

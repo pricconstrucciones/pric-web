@@ -20,8 +20,10 @@ const COMPONENTS = ['Unidades habitacionales', 'Comedores', 'Cocinas', 'Sanitari
 export default () => {
   const body = `
 ${h.heroPage({
-    cls: 'hero-x--urban',
-    title: 'Infraestructura modular donde está la operación.',
+    cls: 'hero--urban',
+    meta: 'Urbanizaciones y campamentos',
+    title: 'Infraestructura modular donde está <span class="accent">la operación</span>.',
+    attrs: ['Planificación integral', 'Logística', 'Montaje', 'Ejecución por etapas'],
     sub: 'Campamentos y urbanizaciones para energía, minería y proyectos alejados de los centros urbanos.',
     ctas: h.btn('#cotizar', 'Solicitar propuesta técnica'),
     img: img('implantacion-nocturna', ''),
@@ -30,15 +32,15 @@ ${h.heroPage({
 
 <section class="capabilities" id="componentes">
   <div class="wrap two-col">
-    <div class="sticky">${h.head2('Cuando la operación está lejos, el alojamiento es parte del proyecto.')}
+    <div class="sticky">${h.head2('Cuando la operación está lejos, el alojamiento es <span class="accent">parte del proyecto</span>.', 'Energía y minería')}
       <p>Para empresas energéticas, operaciones mineras, bases operativas y alojamiento corporativo.</p></div>
     <dl class="program">${CAPABILITIES.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
   </div>
 </section>
 
-<section class="scales" id="escalas">
+<section class="scales on-dark" id="escalas">
   <div class="wrap">
-    <header class="section-intro">${h.head2('Tres escalas de referencia.')}<p>Implantaciones conceptuales: la cantidad de unidades y servicios se define en la propuesta técnica.</p></header>
+    <header class="section-intro">${h.head2('Tres escalas <span class="accent">de referencia</span>.', 'Implantaciones')}<p>Implantaciones conceptuales: la cantidad de unidades y servicios se define en la propuesta técnica.</p></header>
     ${SCALES.map(([n, file, text, cap]) => `<figure class="scale">
       <div class="media-frame">${h.image(img(file, `Implantación modular para ${n} personas, vista aérea (render conceptual)`), { sizes: '(max-width:1280px) 100vw, 1184px' })}</div>
       <figcaption><h3>${n} personas</h3><p>${text}</p>${h.link('#cotizar', `Consultar por ${n} personas`, `data-capacity="${cap}"`)}</figcaption>
@@ -48,7 +50,7 @@ ${h.heroPage({
 
 <section class="components">
   <div class="wrap">
-    <header class="section-intro">${h.head2('Mucho más que dormitorios.')}<p>Alojamiento, servicios e infraestructura complementaria dentro de una misma implantación.</p></header>
+    <header class="section-intro">${h.head2('Mucho más que <span class="accent">dormitorios</span>.', 'Infraestructura complementaria')}<p>Alojamiento, servicios e infraestructura complementaria dentro de una misma implantación.</p></header>
     <ul class="component-list">${COMPONENTS.map((c) => `<li>${c}</li>`).join('')}</ul>
     <div class="duo">
       <figure class="pk-figure">${h.image(img('comedor-campamento', 'Comedor vidriado de un campamento con área exterior de noche (render conceptual)'), { sizes: '(max-width:760px) 100vw, 50vw' })}<figcaption>Comedor y área común.</figcaption></figure>
@@ -57,9 +59,9 @@ ${h.heroPage({
   </div>
 </section>
 
-<section class="photos">
+<section class="photos on-dark">
   <div class="wrap">
-    <header class="section-intro">${h.head2('Transporte y montaje.')}<p>Fotografías de traslado e instalación de unidades.</p></header>
+    <header class="section-intro">${h.head2('Transporte <span class="accent">y montaje</span>.', 'Fotografías reales')}<p>Fotografías de traslado e instalación de unidades.</p></header>
     ${h.gallery([
       { type: 'image', src: '/imagenes/opt/instalacion-grua-traslado.webp', alt: 'Fotografía de un camión con hidrogrúa descargando una unidad plegada', w: 1200, h: 1600, caption: 'Traslado' },
       { type: 'image', src: '/imagenes/opt/instalacion-grua-lateral.webp', alt: 'Fotografía de operarios guiando una unidad suspendida por la grúa', w: 1164, h: 1600, caption: 'Montaje' },
@@ -67,9 +69,9 @@ ${h.heroPage({
   </div>
 </section>
 
-${h.timeline([['Relevamiento del predio', 'Ubicación, accesos, suelo, servicios y requisitos de la operadora.'], ['Propuesta técnica', 'Implantación, componentes, etapas y cronograma.'], ['Logística', 'Orden de salida e ingreso de equipos según los accesos.'], ['Montaje', 'Instalación por sectores y puesta en funcionamiento coordinada.']], 'Del predio al campamento en funcionamiento.')}
-${h.respaldoStrip()}
-${h.faqBlock(FAQ_URBANIZACIONES, 'Antes de pedir la propuesta')}
+${h.timeline([['Relevamiento del predio', 'Ubicación, accesos, suelo, servicios y requisitos de la operadora.'], ['Propuesta técnica', 'Implantación, componentes, etapas y cronograma.'], ['Logística', 'Orden de salida e ingreso de equipos según los accesos.'], ['Montaje', 'Instalación por sectores y puesta en funcionamiento coordinada.']], 'Del predio al campamento <span class="accent-ink">en funcionamiento</span>.')}
+${h.respaldo()}
+${h.faqBlock(FAQ_URBANIZACIONES, 'Antes de pedir <span class="accent">la propuesta</span>')}
 ${h.contactSection({ id: 'cotizar', title: 'Solicitá una propuesta técnica.', text: 'Cuanto más precisos sean la ubicación, la capacidad y la fecha, más ajustada será la primera propuesta.', waMsg: 'Hola PRIC HOUSE, quiero una propuesta para un campamento o urbanización modular.', form: h.leadForm({ kind: 'urbanizacion', formId: 'urbanizaciones_propuesta' }) })}`;
 
   return h.page({
