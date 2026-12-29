@@ -18,6 +18,11 @@ const R37 = {
   deluxeG: img('modelos/deluxe-galeria-frente.webp', 'Vivienda modular PRIC HOUSE 37 m² Deluxe con galería, cubierta a dos aguas y puerta doble vidriada (render)', 1400, 789),
 };
 
+// Imágenes de referencia del sistema: NO representan el modelo. Siempre se publican con su leyenda.
+const REF74 = { ...img('opt/instalacion-grua-frente.webp', 'Montaje de un módulo expandible con grúa: imagen de referencia del sistema modular', 1164, 1600), caption: 'Referencia del sistema modular. No representa el modelo de 74 m².' };
+const ref = (image, caption) => ({ ...image, caption });
+const SUM74 = ref(img('aplicaciones/gastronomia-salon.jpg', 'Salón modular con paños vidriados y mesas exteriores, referencia de uso comercial (render)', 1536, 717), 'Referencia de salón comercial. No representa la configuración exacta.');
+
 const GALERIA_FEATURES = ['Galería frontal con barandas', 'Cubierta exterior a dos aguas'];
 const DELUXE37 = ['Módulo expandible', 'Dos dormitorios', 'Área social integrada', 'Cocina en L equipada', 'Baño completo con sector húmedo y seco'];
 
@@ -30,6 +35,7 @@ function house(surface, tier, gallery, price, extra) {
     slug, id: slug, surface, tier, gallery, price, name,
     fullName: `Casa modular PRIC HOUSE ${name}`,
     url: `/civil/modelos/${slug}/`,
+    ref: surface === 74 ? REF74 : null,
     images: [], interior: [], planos: [], videos: [], bedrooms: null, features: [], entrance: null,
     ...extra,
   };
@@ -82,27 +88,35 @@ function sum(surface, tier, gallery, price, tagline, description, image) {
     id: `sum-${surface}-${tier}${gallery ? '-galeria' : ''}`, surface, tier, gallery, price, tagline, description,
     name: `${surface} m² ${TIERS[tier]}${gallery ? ' con galería y cubierta' : ''}`,
     fullName: `Salón de Espacios Múltiples PRIC HOUSE ${surface} m² ${TIERS[tier]}${gallery ? ' con galería y cubierta' : ''}`,
-    images: image ? [image] : [],
+    images: surface === 37 ? [image] : [], ref: surface === 74 ? SUM74 : null,
   };
 }
 
+const EXT_GAL = 'Referencia exterior del sistema con galería y cubierta (render).';
 export const SUMS = [
   sum(37, 'standard', false, 22900, 'Espacio versátil', 'Espacio modular versátil para áreas comunes, comerciales u operativas, adaptable según las necesidades del proyecto.',
-    img('modelos/sm-nave-industrial.jpg', 'Salón de Espacios Múltiples PRIC HOUSE de paneles blancos junto a una nave industrial (render)', 1122, 1402)),
-  sum(37, 'deluxe', false, 24900, 'Terminación superior', 'Una configuración de mayor nivel de terminación para proyectos donde el diseño y la presencia del espacio tienen un papel central.', R37.deluxe),
-  sum(37, 'standard', true, 26600, 'Expansión exterior', 'El espacio versátil del SUM Standard con galería y cubierta exterior, para extender el uso hacia un área semicubierta.', R37.standardG),
-  sum(37, 'deluxe', true, 28700, 'Expansión exterior', 'Terminación Deluxe con galería y cubierta exterior, para espacios que también se proyectan hacia afuera.', R37.deluxeG),
+    ref(img('modelos/sm-nave-industrial.jpg', 'Salón de Espacios Múltiples de paneles blancos junto a una nave industrial (render)', 1122, 1402), 'Referencia de espacio operativo (render).')),
+  sum(37, 'deluxe', false, 24900, 'Terminación superior', 'Una configuración de mayor nivel de terminación para proyectos donde el diseño y la presencia del espacio tienen un papel central.',
+    ref(img('aplicaciones/gastronomia-cafeteria-modular.webp', 'Módulo usado como cafetería, con mesas exteriores al atardecer (render)', 1400, 1050), 'Referencia de uso comercial (render).')),
+  sum(37, 'standard', true, 26600, 'Expansión exterior', 'El espacio versátil del SUM Standard con galería y cubierta exterior, para extender el uso hacia un área semicubierta.', ref(R37.standardG, EXT_GAL)),
+  sum(37, 'deluxe', true, 28700, 'Expansión exterior', 'Terminación Deluxe con galería y cubierta exterior, para espacios que también se proyectan hacia afuera.', ref(R37.deluxeG, EXT_GAL)),
   sum(74, 'standard', false, 42300, 'Mayor superficie', 'Mayor superficie libre para usos comunes, comerciales u operativos que requieren más capacidad.'),
   sum(74, 'deluxe', false, 45300, 'Mayor superficie y terminación', 'Un espacio amplio con terminaciones de mayor nivel, pensado para recepciones, áreas sociales o espacios de marca.'),
   sum(74, 'standard', true, 47900, 'Expansión exterior', 'Gran superficie complementada con galería y cubierta, integrando el interior con un área semicubierta.'),
   sum(74, 'deluxe', true, 50800, 'Configuración superior', 'La configuración SUM más completa: mayor superficie, terminaciones Deluxe y galería con cubierta exterior.'),
 ];
 
+/** Imagen a mostrar de una configuración, con su leyenda. */
+export const visual = (m) => (m.images[0] ? { caption: 'Render ilustrativo.', ...m.images[0] } : m.ref);
+/** Fotografías reales que corresponden a la versión (solo las que coinciden con el modelo). */
+export const photos = (m) => (m.surface === 37 && m.tier === 'deluxe' && !m.gallery ? [
+  { ...img('modelos/deluxe-real-frente.jpg', 'Fotografía de una unidad símil madera con puerta doble vidriada', 1200, 900), caption: 'Fotografía de unidad' },
+  { ...img('modelos/deluxe-real-taller.jpg', 'Fotografía de una unidad símil madera en taller', 894, 472), caption: 'Fotografía en taller' },
+] : []);
+
 // ----------------------------------------------------------------- Formatos
 export const usd = (n) => 'USD ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 export const perM2 = (m) => Math.round(m.price / m.surface);
 export const minPrice = (list) => Math.min(...list.map((m) => m.price));
-export const PENDING = 'Se confirma en la propuesta';
-export const bedroomsText = (m) => (m.bedrooms ? String(m.bedrooms) : PENDING);
 export const waModelMessage = (m) =>
   `Hola PRIC HOUSE, quiero recibir información sobre la vivienda modular ${m.name}, publicada a ${usd(m.price)}. ¿Me cuentan el flete y la instalación para mi ubicación?`;

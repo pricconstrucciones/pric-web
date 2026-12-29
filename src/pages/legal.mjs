@@ -13,8 +13,8 @@ export const notFoundPage = () => h.page({
   title: 'Página no encontrada | PRIC HOUSE',
   description: 'La página que buscás no existe o cambió de dirección.',
   body: `<section class="notfound on-dark"><div class="wrap">
-    ${h.eyebrow('Error 404')}<h1>No encontramos esta página.</h1>
+    <h1>No encontramos esta página.</h1>
     <p>Puede que la dirección haya cambiado o que el enlace esté incompleto. Estas son las secciones principales:</p>
-    <div class="row-actions">${h.btn('/', 'Ir al inicio')}<a class="btn-ghost" href="/civil/">Viviendas</a><a class="btn-ghost" href="/empresas/">Emprendimientos y empresas</a><a class="btn-ghost" href="/urbanizaciones/">Urbanizaciones</a>${h.btnWa('Hola PRIC HOUSE, quiero hacer una consulta.', 'Escribinos por WhatsApp')}</div>
+    <div class="row-actions">${h.btn('/', 'Ir al inicio')}${h.link('/civil/', 'Viviendas')}${h.link('/empresas/', 'Emprendimientos y empresas')}${h.link('/urbanizaciones/', 'Urbanizaciones')}${h.waLink('Hola PRIC HOUSE, quiero hacer una consulta.', 'Escribinos por WhatsApp')}</div>
   </div></section>`,
 });

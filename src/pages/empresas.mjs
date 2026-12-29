@@ -1,122 +1,108 @@
 import * as h from '../lib/html.mjs';
-import { HOUSES, SUMS, SURFACES, TIERS, usd, perM2, minPrice } from '../data/products.mjs';
-import { RUBROS, ACCESOS, PROJECT_TYPES } from '../data/rubros.mjs';
+import { HOUSES, SUMS, SURFACES, TIERS, usd, minPrice, visual } from '../data/products.mjs';
+import { RUBROS, PROJECT_TYPES } from '../data/rubros.mjs';
 import { FAQ_EMPRESAS } from '../data/faq.mjs';
 
 const HOME = ['Inicio', '/'];
 const EMP = ['Emprendimientos y empresas', '/empresas/'];
 const HEADER = { active: 'empresas', quoteHref: '#cotizar' };
-const PRICE_NOTE = 'Precios en USD por la unidad. Traslado, instalación, bases y conexiones se cotizan aparte.';
+const PRICE_NOTE = 'Precio por la unidad en USD. Traslado, instalación, bases y conexiones se cotizan aparte.';
+const img = (src, alt, w, hh, pos) => ({ src: '/imagenes/' + src, alt, w, h: hh, pos });
 
 const FAMILIES = [
-  { id: 'multipurpose', models: SUMS, title: 'Espacios comunes y SUM', singular: 'el Salón de Espacios Múltiples',
-    desc: 'Salones de espacios múltiples para recepción, oficinas, áreas sociales o comerciales, con una distribución que se define según cada proyecto.',
-    uses: ['Recepción', 'Oficinas', 'Salas de reunión', 'SUM', 'Áreas sociales', 'Espacios comerciales'] },
-  { id: 'housing', models: HOUSES, title: 'Viviendas modulares', singular: 'la Vivienda Modular',
-    desc: 'Unidades habitacionales en 37 y 74 m² para alojar equipos, huéspedes o residentes, que se agrupan y amplían según la escala del proyecto.',
-    uses: ['Alojamiento de personal', 'Renta temporaria', 'Desarrollos inmobiliarios'] },
+  { id: 'housing', sum: false, models: HOUSES, title: 'Viviendas modulares', uses: 'Alojamiento de personal, turismo, desarrollos inmobiliarios y renta.',
+    img: img('opt/caso-turismo-cordoba.webp', 'Unidades de alojamiento modular integradas al paisaje (render conceptual)', 1600, 900, '70% 60%') },
+  { id: 'multipurpose', sum: true, models: SUMS, title: 'Espacios comunes y Salones de Usos Múltiples', uses: 'Gastronomía, oficinas, recepción, espacios sociales y comerciales.',
+    img: img('aplicaciones/gastronomia-salon.jpg', 'Salón modular con paños vidriados y mesas exteriores de noche (render conceptual)', 1536, 717) },
+];
+const APPLICATIONS = [
+  ['Gastronomía', 'Cafeterías, cantinas y paradores.', '/empresas/gastronomia/', img('aplicaciones/gastronomia-cafeteria-modular.webp', 'Cafetería modular al atardecer (render)', 1400, 1050), 'wide'],
+  ['Complejos deportivos', 'Recepción, vestuarios y cantina.', '/empresas/deportes/', img('aplicaciones/deportes-cafeteria-padel.webp', 'Módulo con cafetería junto a canchas de pádel (render)', 1400, 788, '70% 50%'), ''],
+  ['Turismo y hotelería', 'Alojamiento que crece por etapas.', '/empresas/turismo/', img('opt/caso-turismo-cordoba.webp', 'Complejo turístico modular en las sierras (render conceptual)', 1600, 900, '70% 60%'), ''],
+  ['Bodegas y viñedos', 'Degustación, recepción y hospedaje.', '/empresas/turismo/#bodegas', img('aplicaciones/turismo-sendero.webp', 'Sendero iluminado entre unidades modulares al atardecer (render conceptual)', 1600, 900), ''],
+  ['Oficinas', 'Administración junto a la operación.', '/empresas/oficinas/', img('modelos/sm-nave-industrial.jpg', 'Oficina modular junto a una nave industrial (render)', 1122, 1402, '50% 62%'), ''],
+  ['Proyectos a medida', 'Combinaciones según tu operación.', '#cotizar', img('modelos/sm-conjunto-industrial.jpg', 'Conjunto de módulos en un predio industrial (render)', 1122, 1402, '50% 62%'), 'wide'],
 ];
 
-function productCard(m) {
-  const housing = m.url !== undefined;
-  const singular = housing ? 'la Vivienda Modular' : 'el Salón de Espacios Múltiples';
-  const attrs = `data-model-name="${h.esc((housing ? 'Vivienda ' : 'SUM ') + m.name)}" data-model-size="${m.surface}" data-model-version="${m.tier}" data-has-gallery="${m.gallery ? 'si' : 'no'}"`;
-  const msg = `Hola PRIC HOUSE, quiero información sobre ${singular} de ${m.name}, ${housing ? 'publicada' : 'publicado'} a ${usd(m.price)}.`;
-  return `<article class="model-card">
-  ${h.modelMedia(m, { sizes: '(max-width:640px) 84vw, (max-width:1240px) 50vw, 25vw' })}
-  <div class="model-body">
-    <div class="model-tags"><span class="model-tag${m.tier === 'deluxe' ? ' model-tag--deluxe' : ''}">${TIERS[m.tier]}</span>${m.gallery ? '<span class="model-tag">+ Galería y cubierta</span>' : ''}</div>
-    <h4 class="model-title">${housing ? 'Vivienda' : 'SUM'} ${m.surface} m²</h4>
-    <span class="m2">${m.tagline}</span>
-    <p>${m.description}</p>
-    <div class="model-price"><span class="total">${usd(m.price)}</span><span class="per">${usd(perM2(m))} / m²</span></div>
-    <div class="model-actions">
-      ${housing ? `<a href="${m.url}" class="btn-secondary">Ver ficha ${h.ARROW}</a>` : ''}
-      <a href="${h.esc(h.wa(msg))}" class="btn-secondary wa-text" target="_blank" rel="noopener" data-track="model_inquiry" data-model-value="${m.price}" ${attrs}>Consultar configuración</a>
+const matrix = (f) => `<table class="matrix"><caption class="sr-only">Precios: ${f.title}</caption><thead><tr><th scope="col">Versión</th>${SURFACES.map((s) => `<th scope="col">${s} m²</th>`).join('')}</tr></thead><tbody>${[['standard', false], ['standard', true], ['deluxe', false], ['deluxe', true]].map(([t, g]) => `<tr><th scope="row">${TIERS[t]}${g ? ' con galería' : ''}</th>${SURFACES.map((s) => { const m = f.models.find((o) => o.surface === s && o.tier === t && o.gallery === g); return `<td>${m.url ? `<a href="${m.url}">${usd(m.price)}</a>` : usd(m.price)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+
+function familyPanel(f) {
+  const data = h.variantData(f.models, { sum: f.sum });
+  const first = data[0];
+  const attrs = `data-model-name="${h.esc((f.sum ? '' : 'Vivienda ') + first.name)}" data-model-size="37" data-model-version="standard" data-has-gallery="no"`;
+  return `<div class="line-panel" id="${f.id}" data-picker data-panel>
+    <div class="wrap line-grid">
+      <div>${h.pickerImage(first, '(max-width:900px) 100vw, 60vw')}</div>
+      <div class="line-info">
+        <h3>${f.title}</h3>
+        ${h.controls(`e-${f.id}`, { surface: true })}
+        <p class="price" data-out="price" aria-live="polite">${first.price}</p>
+        ${h.btn('#cotizar', 'Cotizar esta configuración', `data-link="quote" data-set-model="${h.esc(first.name)}"`)}
+        ${h.waLink(f.sum ? `Hola PRIC HOUSE, quiero información sobre el Salón de Espacios Múltiples de ${f.models[0].name}.` : `Hola PRIC HOUSE, quiero información sobre la vivienda modular ${f.models[0].name}.`, 'Consultar por WhatsApp', `data-link="wa" data-track="model_inquiry" data-model-value="${first.value}" ${attrs}`)}
+        <p class="fine">${PRICE_NOTE}</p>
+        <details class="all-prices"><summary>Ver las ocho configuraciones</summary>${matrix(f)}</details>
+      </div>
     </div>
-  </div>
-</article>`;
+    ${h.pickerData(data)}
+  </div>`;
 }
 
-const respaldo = () => `<section class="respaldo" id="respaldo">
-  <div class="wrap"><div class="respaldo-grid">
-    <div><div class="respaldo-num">+20<span class="u">años de<br/>trayectoria</span></div></div>
-    <div class="respaldo-text">
-      ${h.eyebrow('El respaldo')}
-      <h2 class="display-title h-section">Respaldada por PRIC Construcciones.</h2>
-      <p>PRIC HOUSE cuenta con el respaldo de PRIC&nbsp;Construcciones y su experiencia ejecutando proyectos para clientes corporativos de alto estándar. Las obras de su portfolio son de PRIC Construcciones.</p>
-      ${h.btn2('https://www.pricconstrucciones.com.ar/works.html', 'Ver obras de PRIC Construcciones', 'target="_blank" rel="noopener noreferrer"')}
+const respaldo = () => `<section class="respaldo-band" id="respaldo">
+  <div class="wrap respaldo-band-grid">
+    <p class="big"><b>+20</b><span>años de trayectoria de PRIC Construcciones</span></p>
+    <div>
+      ${h.head2('Una solución modular con respaldo constructor.')}
+      <p>PRIC Construcciones, la empresa detrás de PRIC HOUSE, lleva más de dos décadas ejecutando proyectos para clientes corporativos.</p>
+      ${h.link('https://www.pricconstrucciones.com.ar/works.html', 'Obras de PRIC Construcciones', 'target="_blank" rel="noopener noreferrer"')}
     </div>
-    <div class="respaldo-media"><div class="media-frame media-frame--4-5">${h.image({ src: '/imagenes/opt/instalacion-grua-lateral.webp', alt: 'Módulo descendiendo con grúa sobre sus bases, con operarios guiando la instalación', w: 1164, h: 1600 }, { sizes: '(max-width:980px) 100vw, 30vw' })}</div></div>
-  </div></div>
+  </div>
 </section>`;
 
-const form = (formId, preset, title) => h.contactSection({
-  id: 'cotizar', title,
-  text: 'Completá los datos principales para definir configuración, logística y alcance.',
+const form = (formId, preset, title, waMsg) => h.contactSection({
+  id: 'cotizar', title, waMsg,
+  text: 'Con los datos principales definimos configuración, logística y alcance.',
   form: h.leadForm({ kind: 'empresa', formId, projectTypes: PROJECT_TYPES, preset }),
 });
 
 // --------------------------------------------------------------- /empresas/
 export function empresasPage() {
-  const family = (f, i) => `<div class="family-panel" id="${f.id}">
-    <div class="family-intro">
-      <div><span class="space-n">0${i + 1}</span><h3>${f.title}</h3><p>${f.desc}</p><p class="space-from">Desde <b>${usd(minPrice(f.models))}</b></p></div>
-      <div class="family-uses"><span class="app-label">Usos posibles</span><ul>${f.uses.map((u) => `<li>${u}</li>`).join('')}</ul></div>
-    </div>
-    <div class="models-toolbar"><div class="models-switch" role="tablist" aria-label="Superficie — ${f.title}" data-tabs>${SURFACES.map((s, j) => `<button type="button" role="tab" id="tab-${f.id}-${s}" aria-controls="grid-${f.id}-${s}" aria-selected="${j === 0}">${s} m²</button>`).join('')}</div><span class="models-note">Valores en USD</span></div>
-    ${SURFACES.map((s) => `<div class="models-grid" id="grid-${f.id}-${s}" role="tabpanel" aria-labelledby="tab-${f.id}-${s}">${f.models.filter((m) => m.surface === s).map(productCard).join('')}</div>`).join('')}
-  </div>`;
-
   const body = `
 ${h.heroPage({
-    meta: 'PRIC HOUSE · Emprendimientos y empresas',
-    title: 'Soluciones modulares para proyectos <span class="accent">que necesitan avanzar.</span>',
-    sub: 'Planificamos, trasladamos e instalamos infraestructura modular para empresas, inversores y desarrolladores en todo el país.',
-    ctas: `${h.btn('#cotizar', 'Solicitar propuesta')}<a class="btn-ghost" href="#configuraciones">Ver configuraciones</a>`,
-    img: { src: '/imagenes/opt/caso-turismo-cordoba.webp', alt: '', w: 1600, h: 900 },
+    title: 'Arquitectura modular para tu proyecto.',
+    sub: 'Planificamos, trasladamos e instalamos espacios para empresas, inversores y desarrolladores en todo el país.',
+    ctas: h.btn('#configuraciones', 'Ver configuraciones'),
+    img: { src: '/imagenes/hero/imagen-hero-4-desktop.webp', alt: '', w: 1672, h: 941 },
   })}
-<section class="rubros" aria-labelledby="rubros-title">
+
+<section class="lines" id="configuraciones">
   <div class="wrap">
-    <h2 id="rubros-title">Elegí tu rubro</h2>
-    <ul>${ACCESOS.map(([n, u]) => `<li><a href="${u}">${n} ${h.ARROW}</a></li>`).join('')}</ul>
+    <header class="section-intro">${h.head2('¿Qué tipo de espacio necesitás?')}<p>Dos líneas que pueden combinarse dentro de un mismo proyecto.</p></header>
+    <div class="lines-grid">${FAMILIES.map((f) => `<article class="line-card">
+      <div class="media-frame">${h.image(f.img, { sizes: '(max-width:860px) 100vw, 50vw', pos: f.img.pos })}</div>
+      <h3>${f.title}</h3><p>${f.uses}</p>
+      <div class="line-card-foot"><span class="from">Desde <b>${usd(minPrice(f.models))}</b></span><button type="button" class="btn-line-dark" data-toggle="${f.id}" aria-controls="${f.id}" aria-expanded="false">Ver configuraciones</button></div>
+    </article>`).join('')}</div>
+  </div>
+  ${FAMILIES.map(familyPanel).join('')}
+</section>
+
+<section class="apps" id="aplicaciones">
+  <div class="wrap">
+    <header class="section-intro">${h.head2('Un sistema, muchas formas de usarlo.')}<p>Renders ilustrativos de aplicaciones posibles.</p></header>
+    <div class="apps-grid">${APPLICATIONS.map(([n, d, href, i, size]) => `<a class="app${size ? ' app--' + size : ''}" href="${href}"${n === 'Proyectos a medida' ? ' id="a-medida"' : ''}>
+      ${h.image(i, { sizes: '(max-width:760px) 100vw, 50vw', pos: i.pos })}
+      <span class="app-text"><b>${n}</b><span>${d}</span></span></a>`).join('')}</div>
   </div>
 </section>
 
-<section class="modelos configuraciones on-dark" id="configuraciones">
-  <div class="wrap">
-    <div class="section-head">${h.eyebrow('Configuraciones')}${h.head2('¿Qué tipo de espacio necesitás?')}
-      <p class="lead">Espacios comunes o alojamiento: las dos líneas pueden combinarse dentro de un mismo proyecto. ${PRICE_NOTE}</p>
-      <p class="row-actions"><a class="btn-secondary" href="#multipurpose">Espacios comunes y SUM ${h.ARROW}</a><a class="btn-secondary" href="#housing">Viviendas modulares ${h.ARROW}</a></p>
-    </div>
-    ${FAMILIES.map(family).join('')}
-  </div>
-</section>
-
-<section class="rubro-cards" id="aplicaciones">
-  <div class="wrap">
-    <div class="section-head">${h.eyebrow('Aplicaciones')}${h.head2('Un mismo sistema modular, resuelto para cada rubro.')}<p class="lead">Las imágenes son renders ilustrativos, no obras ejecutadas.</p></div>
-    <div class="rubro-grid">${RUBROS.map((r) => `<a class="rubro-card" href="/empresas/${r.slug}/"><div class="media-frame">${h.image(r.hero, { sizes: '(max-width:760px) 100vw, 25vw', pos: r.hero.pos })}</div><div><h3>${r.name}</h3><p>${r.needTitle}.</p><span class="access-cta">Ver solución ${h.ARROW}</span></div></a>`).join('')}</div>
-  </div>
-</section>
-
-<section class="amedida on-dark" id="a-medida">
-  <div class="wrap"><div class="amedida-grid">
-    <div>${h.eyebrow('A medida')}${h.head2('Si el proyecto es distinto, la solución también puede serlo.')}
-      <p class="lead">Podemos combinar unidades habitacionales, sanitarios, oficinas, áreas comunes, espacios gastronómicos y otras configuraciones según la operación, incluidos espacios industriales.</p>
-      <div class="amedida-cta">${h.btn('#cotizar', 'Diseñar una solución')}</div></div>
-    <ul class="amedida-parts" aria-label="Componentes combinables">${['Unidades habitacionales', 'Sanitarios y vestuarios', 'Oficinas', 'Áreas comunes y SUM', 'Espacios gastronómicos', 'Otras configuraciones'].map((t, i) => `<li><span class="n">${'ABCDEF'[i]}</span>${t}</li>`).join('')}</ul>
-  </div></div>
-</section>
-
-${h.timeline([['Relevamiento', 'Entendemos ubicación, uso, capacidad y necesidades del proyecto.'], ['Configuración', 'Definimos unidades, distribución y alcance de la solución.'], ['Planificación y traslado', 'Coordinamos logística, accesos y cronograma.'], ['Instalación', 'Ejecutamos el montaje y coordinamos la puesta en funcionamiento.']], 'De la primera conversación a la puesta en funcionamiento.')}
+${h.timeline([['Relevamiento', 'Ubicación, uso, capacidad y necesidades.'], ['Configuración', 'Unidades, distribución y alcance.'], ['Logística', 'Accesos, transporte y cronograma.'], ['Instalación', 'Montaje y puesta en funcionamiento coordinada.']], 'De la primera conversación a la puesta en marcha.')}
 ${respaldo()}
 ${h.marquee()}
 ${h.faqBlock(FAQ_EMPRESAS)}
-${form('empresas_propuesta', {}, 'Solicitá una propuesta para tu proyecto.')}`;
+${form('empresas_propuesta', {}, 'Contanos tu proyecto.', 'Hola PRIC HOUSE, quiero conversar sobre una solución modular para mi empresa.')}`;
 
   return h.page({
-    ...HEADER, path: '/empresas/', type: 'empresas', css: ['civil', 'empresas'], og: 'og/prichouse-empresas.jpg', trail: [HOME, EMP],
+    ...HEADER, path: '/empresas/', type: 'empresas', og: 'og/prichouse-empresas.jpg', trail: [HOME, EMP], overlay: true,
     title: 'Soluciones modulares para empresas y emprendimientos | PRIC HOUSE',
     description: 'Espacios modulares para gastronomía, complejos deportivos, turismo, bodegas y oficinas, con configuraciones y precios. Traslado e instalación en Argentina.',
     waMessage: 'Hola PRIC HOUSE, quiero conversar sobre una solución modular para mi empresa.',
@@ -126,38 +112,62 @@ ${form('empresas_propuesta', {}, 'Solicitá una propuesta para tu proyecto.')}`;
 }
 
 // --------------------------------------------------- Landings por rubro
+// Cada actividad tiene su propio recorrido: no solo cambian los textos, cambia la composición.
+const LAYOUTS = {
+  zonas: (r) => `<section class="r-zones"><div class="wrap">
+    <div class="two-col two-col--center">
+      <div>${h.head2(r.needTitle)}${r.need.map((p) => `<p>${p}</p>`).join('')}</div>
+      ${r.gallery[0] ? `<figure class="pk-figure">${h.image(r.gallery[0], { sizes: '(max-width:900px) 100vw, 50vw' })}<figcaption>Render ilustrativo.</figcaption></figure>` : ''}
+    </div>
+    <h2 class="h2 sub-head">${r.zonesTitle}</h2>
+    <div class="zones">${r.zones.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+  </div></section>`,
+  programa: (r) => `<section class="r-program"><div class="wrap two-col">
+    <div class="sticky">${h.head2(r.needTitle)}${r.need.map((p) => `<p>${p}</p>`).join('')}</div>
+    <div><h2 class="h3">${r.zonesTitle}</h2><dl class="program">${r.zones.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div>
+  </div></section>`,
+  etapas: (r) => `<section class="r-stages"><div class="wrap">
+    <div class="narrow">${h.head2(r.needTitle)}${r.need.map((p) => `<p>${p}</p>`).join('')}</div>
+    <figure class="pk-figure wide">${h.image(img('aplicaciones/turismo-sendero.webp', 'Sendero iluminado entre unidades de alojamiento al atardecer (render conceptual)', 1600, 900), { sizes: '100vw' })}<figcaption>Render conceptual.</figcaption></figure>
+    <h2 class="h2 sub-head">${r.zonesTitle}</h2>
+    <ol class="stages">${r.zones.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+    ${r.extra ? `<div class="bodegas" id="${r.extra.id}"><h2 class="h3">${r.extra.title}</h2><p>${r.extra.text}</p></div>` : ''}
+  </div></section>`,
+  funcional: (r) => `<section class="r-office"><div class="wrap">
+    <div class="two-col"><div>${h.head2(r.needTitle)}</div><div>${r.need.map((p) => `<p>${p}</p>`).join('')}</div></div>
+    <h2 class="h3 sub-head">${r.zonesTitle}</h2>
+    <dl class="office-table">${r.zones.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
+  </div></section>`,
+};
+
 export function rubroPage(r) {
   const path = `/empresas/${r.slug}/`;
   const products = r.families.map((id) => [...SUMS, ...HOUSES].find((m) => m.id === id));
+  const card = (m) => {
+    const sum = m.url === undefined, v = visual(m), name = `${sum ? 'SUM' : 'Vivienda'} ${m.name}`;
+    const msg = `Hola PRIC HOUSE, quiero información sobre ${sum ? 'el Salón de Espacios Múltiples' : 'la vivienda modular'} ${m.name} para ${r.formType.toLowerCase()}.`;
+    return `<article class="start">
+      <div class="media-frame${m.images[0] ? '' : ' is-ref'}">${h.image(v, { sizes: '(max-width:760px) 100vw, 33vw' })}</div>
+      <p class="ref-note">${v.caption}</p>
+      <h3>${name}</h3><p class="price">${usd(m.price)}</p>
+      <p class="start-actions">${h.link('#cotizar', 'Cotizar', `data-set-model="${h.esc(name)}"`)}${h.waLink(msg, 'WhatsApp', `data-track="model_inquiry" data-model-value="${m.price}" data-model-name="${h.esc(name)}" data-model-size="${m.surface}" data-model-version="${m.tier}" data-has-gallery="${m.gallery ? 'si' : 'no'}"`)}</p>
+    </article>`;
+  };
   const body = `
-${h.heroPage({ meta: `Emprendimientos y empresas · ${r.name}`, title: r.h1, sub: r.sub, img: { ...r.hero, alt: r.hero.alt },
-    ctas: `${h.btn('#cotizar', 'Pedir una propuesta')}<a class="btn-ghost" href="#configuraciones">Configuraciones y precios</a>`, note: 'Render ilustrativo.' })}
+${h.heroPage({ cls: `hero-x--${r.slug}`, title: r.h1.replace(/<[^>]+>/g, ''), sub: r.sub, img: r.hero, ctas: h.btn('#cotizar', 'Pedir una propuesta'), note: 'Render ilustrativo.' })}
+${LAYOUTS[r.layout](r)}
 
-<section class="need"><div class="wrap need-grid">
-  <div>${h.eyebrow('La necesidad')}${h.head2(r.needTitle)}${r.need.map((p) => `<p>${p}</p>`).join('')}</div>
-  <div><span class="app-label">Espacios que resuelve</span><ul class="spec-list">${r.uses.map((u) => `<li>${u}</li>`).join('')}</ul></div>
+<section class="starts" id="configuraciones"><div class="wrap">
+  <header class="section-intro">${h.head2('Configuraciones para empezar.')}<p>${PRICE_NOTE}</p></header>
+  <div class="starts-grid">${products.map(card).join('')}</div>
+  <p class="section-links">${h.link('/empresas/#configuraciones', 'Ver todas las configuraciones')}</p>
 </div></section>
 
-<section class="modelos configuraciones on-dark" id="configuraciones"><div class="wrap">
-  <div class="section-head">${h.eyebrow('Configuraciones aplicables')}${h.head2('Puntos de partida para tu proyecto.')}<p class="lead">${PRICE_NOTE}</p></div>
-  <div class="models-grid models-grid--3">${products.map(productCard).join('')}</div>
-  <p class="row-actions">${h.btn2('/empresas/#configuraciones', 'Ver todas las configuraciones')}</p>
-</div></section>
-
-<section class="porque"><div class="wrap">
-  <div class="section-head">${h.eyebrow('Ventajas')}${h.head2('Qué cambia al resolverlo con módulos.')}</div>
-  <div class="diff-grid diff-grid--3">${r.advantages.map(([t, d], i) => `<div class="diff-item"><div class="n">0${i + 1}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
-  ${r.extra ? `<div class="callout" id="${r.extra.id}"><h3>${r.extra.title}</h3><p>${r.extra.text}</p></div>` : ''}
-  ${r.gallery.length ? `<div class="gallery-wrap">${h.gallery(r.gallery.map((i) => ({ type: 'image', ...i, caption: 'Render ilustrativo' })), 'Imágenes de referencia')}</div>` : ''}
-</div></section>
-
-${h.timeline(r.steps, 'Cómo se implementa.')}
-<section class="note-band"><div class="wrap"><p><strong>Para tener en cuenta:</strong> ${r.ask}</p></div></section>
-${respaldo()}
-${form(`rubro_${r.slug}`, { projectType: r.formType }, 'Solicitá una propuesta personalizada.')}`;
+${h.timeline(r.steps, 'Cómo se implementa.', r.ask)}
+${form(`rubro_${r.slug}`, { projectType: r.formType }, 'Pedí una propuesta.', `Hola PRIC HOUSE, quiero una propuesta modular para: ${r.formType.toLowerCase()}.`)}`;
 
   return h.page({
-    ...HEADER, path, type: 'empresas_rubro', css: ['civil', 'empresas'], og: r.og, trail: [HOME, EMP, [r.name, path]],
+    ...HEADER, path, type: 'empresas_rubro', og: r.og, trail: [HOME, EMP, [r.name, path]], overlay: true,
     title: r.title, description: r.description,
     waMessage: `Hola PRIC HOUSE, quiero una propuesta modular para: ${r.formType.toLowerCase()}.`,
     bodyAttrs: `data-project-type="${h.esc(r.formType)}"`,

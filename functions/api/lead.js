@@ -11,7 +11,7 @@ const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_conten
 const LIMITS = { name: 120, phone: 40, email: 160, company: 120, province: 60, locality: 120, model: 80, use: 60, land: 20, budget: 60, timeframe: 40, activity: 80, capacity: 40, project_type: 80, interest: 80, message: 1000, page: 200, form_id: 60 };
 const REQUIRED = {
   general: ['interest'],
-  viviendas: ['province', 'locality', 'land'],
+  viviendas: ['province'],
   empresas: ['company', 'province', 'project_type'],
   urbanizaciones: ['company', 'email', 'province', 'locality', 'activity', 'capacity'],
 };

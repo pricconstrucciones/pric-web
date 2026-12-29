@@ -22,7 +22,6 @@ export const FAQ_EMPRESAS = [
 ];
 
 export const FAQ_URBANIZACIONES = [
-  ['¿Los renders son obras ejecutadas?', 'No. Son aplicaciones ilustrativas: muestran cómo podría configurarse el sistema a distintas escalas. La distribución de cada proyecto se define en la propuesta técnica.'],
   ['¿Se puede implementar por etapas?', 'Sí. Se puede planificar una primera etapa y sumar unidades e infraestructura a medida que avanza la operación.'],
   ['¿Qué pasa con las redes de servicios?', 'Agua, energía, desagües y datos dependen del predio. Su alcance y responsables se definen en la propuesta técnica.'],
   ['¿Cuál es el plazo de implementación?', 'Depende de la escala, la ubicación, los accesos y el estado del predio. Se informa en el cronograma de la propuesta.'],

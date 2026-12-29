@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { SITE, NAV, CLIENTS, PROVINCIAS, USOS, TERRENO, PLAZOS, PRESUPUESTOS } from '../data/site.mjs';
-import { HOUSES, TIERS, usd, perM2, waModelMessage } from '../data/products.mjs';
+import { HOUSES, TIERS, usd, visual, waModelMessage } from '../data/products.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -14,12 +14,12 @@ const ver = (path) => `${path}?v=${createHash('sha1').update(readFileSync(new UR
 export const ARROW = '<span class="arr" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
 const WA_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.1l-1 1.2c-.2.2-.4.3-.7.1-1-.5-2-1.2-2.8-2.1-.7-.8-1.3-1.6-1.7-2.4-.1-.2-.1-.4.1-.6l.9-1c.2-.2.2-.5.1-.7l-1-2.2c-.2-.3-.5-.5-.9-.4l-1.8.4c-.4.1-.6.4-.6.8 0 4.5 4.6 9.1 9.1 9.1.4 0 .7-.2.8-.6l.4-1.8c.1-.4-.1-.7-.4-.9zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.3 1.2 4.7L2 22l5.4-1.2c1.4.7 3 1.2 4.6 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>';
 
-export const btn = (href, label, attrs = '') => `<a href="${esc(href)}" class="btn-primary" ${attrs}>${label} ${ARROW}</a>`;
-export const btn2 = (href, label, attrs = '') => `<a href="${esc(href)}" class="btn-secondary" ${attrs}>${label} ${ARROW}</a>`;
-export const btnWa = (msg, label = 'Hablar por WhatsApp', attrs = '') =>
-  `<a href="${esc(wa(msg))}" class="btn-whatsapp" target="_blank" rel="noopener" ${attrs}>${WA_ICON}${label}</a>`;
-export const eyebrow = (t) => `<span class="eyebrow"><span class="technical-line"></span>${t}</span>`;
-export const head2 = (t, extra = '') => `<h2 class="display-title h-section" ${extra}>${t}</h2>`;
+export const btn = (href, label, attrs = '') => `<a href="${esc(href)}" class="btn-primary" ${attrs}>${label}</a>`;
+/** Acceso secundario: texto con flecha, sin caja. */
+export const link = (href, label, attrs = '') => `<a href="${esc(href)}" class="lnk" ${attrs}>${label} ${ARROW}</a>`;
+export const waLink = (msg, label = 'Consultar por WhatsApp', attrs = '') =>
+  `<a href="${esc(wa(msg))}" class="wa-link" target="_blank" rel="noopener" ${attrs}>${WA_ICON}<span>${label}</span></a>`;
+export const head2 = (t, extra = '') => `<h2 class="h2" ${extra}>${t}</h2>`;
 
 // ------------------------------------------------------------------ Imágenes
 export function image({ src, alt, w, h }, { sizes = '(max-width:760px) 100vw, 50vw', eager = false, pos, cls } = {}) {
@@ -28,32 +28,36 @@ export function image({ src, alt, w, h }, { sizes = '(max-width:760px) 100vw, 50
   const set = variants.length && w ? ` srcset="${[...variants, `${src} ${w}w`].join(', ')}" sizes="${sizes}"` : '';
   return `<img src="${src}"${set} alt="${esc(alt)}"${w ? ` width="${w}" height="${h}"` : ''}${pos ? ` style="object-position:${pos}"` : ''}${cls ? ` class="${cls}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
 }
-// Imagen del modelo, o panel gráfico cuando todavía no hay material propio verificado.
-export function modelMedia(m, opts) {
-  return m.images[0]
-    ? `<div class="media-frame">${image(m.images[0], opts)}</div>`
-    : `<div class="media-frame model-ph"><span class="model-ph-n">${m.surface}<small>m²</small></span><span class="model-ph-t">${TIERS[m.tier]}${m.gallery ? ' · galería y cubierta' : ''}</span><span class="model-ph-s">Imagen de este modelo en preparación</span></div>`;
-}
 
 // ------------------------------------------------------------------- Modelos
 export const modelAttrs = (m) =>
   `data-model-name="${esc(m.name)}" data-model-size="${m.surface}" data-model-version="${m.tier}" data-has-gallery="${m.gallery ? 'si' : 'no'}"`;
 
-export function houseCard(m, h = 3) {
-  return `<article class="model-card">
-  <a href="${m.url}" class="model-media-link" tabindex="-1" aria-hidden="true">${modelMedia(m, { sizes: '(max-width:640px) 84vw, (max-width:1240px) 50vw, 25vw' })}</a>
-  <div class="model-body">
-    <div class="model-tags"><span class="model-tag${m.tier === 'deluxe' ? ' model-tag--deluxe' : ''}">${TIERS[m.tier]}</span>${m.gallery ? '<span class="model-tag">+ Galería y cubierta</span>' : ''}</div>
-    <h${h} class="model-title">${m.surface} m² ${TIERS[m.tier]}</h${h}>
-    <span class="m2">${m.tagline}${m.bedrooms && !m.tagline.includes('dormitorio') ? ` · ${m.bedrooms} dormitorios` : ''}</span>
-    <p>${m.description}</p>
-    <div class="model-price"><span class="total">${usd(m.price)}</span><span class="per">${usd(perM2(m))} / m²</span></div>
-    <div class="model-actions">
-      <a href="${m.url}" class="btn-secondary">Ver ficha<span class="sr-only"> ${m.name}</span> ${ARROW}</a>
-      <a href="${esc(wa(waModelMessage(m)))}" class="btn-secondary wa-text" target="_blank" rel="noopener" data-track="model_inquiry" data-model-value="${m.price}" ${modelAttrs(m)}>WhatsApp<span class="sr-only"> por ${m.name}</span></a>
-    </div>
-  </div>
-</article>`;
+// Selector de configuración: superficie / versión / galería actualizan imagen, precio y enlaces.
+export function variantData(list, { sum = false } = {}) {
+  return list.map((m) => {
+    const v = visual(m);
+    const name = sum ? `SUM ${m.name}` : m.name;
+    return {
+      surface: String(m.surface), tier: m.tier, gallery: m.gallery ? 'si' : 'no', name, slug: m.slug || m.id,
+      price: usd(m.price), value: m.price, url: m.url || '',
+      img: { src: v.src, alt: v.alt, caption: v.caption, ref: !m.images[0] },
+      features: m.features || [], text: m.description,
+      wa: wa(sum ? `Hola PRIC HOUSE, quiero información sobre el Salón de Espacios Múltiples de ${m.name}, publicado a ${usd(m.price)}.` : waModelMessage(m)),
+    };
+  });
+}
+export const pickerData = (data) => `<script type="application/json" data-variants>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+export function segmented(name, legend, options, selected) {
+  return `<fieldset class="seg"><legend>${legend}</legend><div>${options.map(([v, label]) => `<label><input type="radio" name="${name}" data-opt="${name.split('-').pop()}" value="${v}"${v === selected ? ' checked' : ''} /><span>${label}</span></label>`).join('')}</div></fieldset>`;
+}
+export const controls = (pid, { surface = false } = {}, sel = {}) =>
+  (surface ? segmented(`${pid}-surface`, 'Superficie', [['37', '37 m²'], ['74', '74 m²']], sel.surface || '37') : '')
+  + segmented(`${pid}-tier`, 'Versión', Object.entries(TIERS), sel.tier || 'standard')
+  + segmented(`${pid}-gallery`, 'Galería y cubierta', [['no', 'Sin galería'], ['si', 'Con galería']], sel.gallery || 'no');
+
+export function pickerImage(v, sizes = '(max-width:900px) 100vw, 60vw', eager = false) {
+  return `<figure class="pk-figure${v.img.ref ? ' is-ref' : ''}"><img data-out="img" src="${v.img.src}" alt="${esc(v.img.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" sizes="${sizes}" /><figcaption data-out="caption">${v.img.caption}</figcaption></figure>`;
 }
 
 // -------------------------------------------------------------- Formularios
@@ -82,44 +86,41 @@ export function leadForm({ kind, formId, preset = {}, projectTypes = [] }) {
   const timeframe = field(f('timeframe'), '¿En qué plazo estimás hacerlo?', select(f('timeframe'), 'timeframe', PLAZOS), { opt: true });
   const row = (a, b) => `<div class="cf-row">${a}${b}</div>`;
 
+  const hidden = (n, v = '') => `<input type="hidden" name="${n}" value="${esc(v)}" />`;
+  const land = field(f('land'), '¿Ya tenés terreno?', select(f('land'), 'land', TERRENO), { opt: true });
+  const use = field(f('use'), '¿Qué uso le darías?', select(f('use'), 'use', USOS), { opt: true });
+  const budget = field(f('budget'), 'Presupuesto orientativo', select(f('budget'), 'budget', PRESUPUESTOS), { opt: true });
+  const more = (inner) => `<details class="cf-more"><summary>Sumar detalles para afinar la propuesta <span class="opt">(opcional)</span></summary><div>${inner}</div></details>`;
+  const chosen = '<p class="cf-chosen" data-chosen hidden></p>';
+
   let body = '';
   let vertical = 'general';
   let submit = 'Solicitar cotización';
   if (kind === 'general') {
     body = row(name, phone)
-      + row(field(f('interest'), '¿Qué estás buscando?', select(f('interest'), 'interest', ['Una vivienda modular', 'Soluciones para mi empresa o emprendimiento', 'Una urbanización o campamento', 'Otra consulta'], { req: true }), { req: true }), email(false))
-      + row(province(false), locality(false))
-      + message('Mensaje', 'Contanos brevemente sobre tu proyecto…');
+      + field(f('interest'), '¿Qué estás buscando?', select(f('interest'), 'interest', ['Una vivienda modular', 'Soluciones para mi empresa o emprendimiento', 'Una urbanización o campamento', 'Otra consulta'], { req: true }), { req: true })
+      + message('Mensaje', 'Contanos brevemente sobre tu proyecto…')
+      + more(email(false) + row(province(false), locality(false)));
     submit = 'Enviar consulta';
-  } else if (kind === 'vivienda') {
+  } else if (kind === 'vivienda' || kind === 'configurador') {
     vertical = 'viviendas';
-    body = `<div class="cf-step" data-step="1">
-      <p class="cf-stepline">Paso 1 de 2 · Contacto y terreno</p>
-      ${row(name, phone)}
-      ${row(province(true), locality(true, '¿En qué localidad está o estaría el terreno?'))}
-      ${field(f('land'), '¿Ya tenés terreno?', select(f('land'), 'land', TERRENO, { req: true }), { req: true })}
-      <button type="button" class="btn-primary btn-block" data-next hidden>Continuar ${ARROW}</button>
-    </div>
-    <div class="cf-step" data-step="2">
-      <p class="cf-stepline">Paso 2 de 2 · Tu proyecto</p>
-      ${row(field(f('use'), '¿Qué uso le darías?', select(f('use'), 'use', USOS), { opt: true }), field(f('model'), 'Modelo de interés', select(f('model'), 'model', MODEL_OPTIONS(), { value: preset.model }), { opt: true }))}
-      ${row(timeframe, field(f('budget'), 'Presupuesto orientativo', select(f('budget'), 'budget', PRESUPUESTOS), { opt: true }))}
-      ${row(email(false), '<div></div>')}
-      ${message('Algo más que quieras contarnos', 'Ambientes, accesos al terreno, fechas…')}
-    </div>`;
-  } else if (kind === 'configurador') {
-    vertical = 'viviendas';
-    body = ['model', 'use', 'province', 'locality', 'land'].map((n) => `<input type="hidden" name="${n}" />`).join('')
-      + row(name, phone) + row(email(false), timeframe)
-      + field(f('budget'), 'Presupuesto orientativo', select(f('budget'), 'budget', PRESUPUESTOS), { opt: true })
-      + message('Algo más que quieras contarnos', 'Ambientes, accesos al terreno, fechas…');
-    submit = 'Solicitar cotización personalizada';
+    const fixed = preset.model || kind === 'configurador';
+    body = (fixed ? hidden('model', preset.model) : '')
+      + row(name, phone)
+      + row(province(true), land)
+      + more(row(locality(false, 'Localidad del terreno'), use)
+        + (fixed ? row(timeframe, budget) : row(field(f('model'), 'Modelo de interés', select(f('model'), 'model', MODEL_OPTIONS()), { opt: true }), timeframe) + row(budget, email(false)))
+        + (fixed ? email(false) : '')
+        + message('Algo más que quieras contarnos', 'Ambientes, accesos al terreno, fechas…'));
   } else if (kind === 'empresa') {
     vertical = 'empresas';
-    body = row(name, field(f('company'), 'Empresa o emprendimiento', input(f('company'), 'company', { req: true, auto: 'organization' }), { req: true }))
+    const type = preset.projectType ? hidden('project_type', preset.projectType)
+      : field(f('type'), 'Tipo de proyecto', select(f('type'), 'project_type', [...projectTypes, 'Otro'], { req: true }), { req: true });
+    body = hidden('model') + chosen
+      + row(name, field(f('company'), 'Empresa o emprendimiento', input(f('company'), 'company', { req: true, auto: 'organization' }), { req: true }))
       + row(phone, email(false))
       + row(province(true), locality(false))
-      + row(field(f('type'), 'Tipo de proyecto', select(f('type'), 'project_type', [...projectTypes, 'Otro'], { req: true, value: preset.projectType }), { req: true }), timeframe)
+      + (preset.projectType ? type + timeframe : row(type, timeframe))
       + message('¿Qué necesitás resolver?', 'Uso, cantidad de personas o unidades, plazos, accesos al lugar…');
     submit = 'Solicitar propuesta';
   } else if (kind === 'urbanizacion') {
@@ -134,73 +135,69 @@ export function leadForm({ kind, formId, preset = {}, projectTypes = [] }) {
     submit = 'Solicitar propuesta técnica';
   }
 
-  return `<form class="cf lead-form" id="${p}" data-lead-form data-form-id="${formId}" data-vertical="${vertical}"${kind === 'vivienda' ? ' data-steps' : ''} novalidate>
+  return `<form class="cf lead-form" id="${p}" data-lead-form data-form-id="${formId}" data-vertical="${vertical}" novalidate>
   <div class="hp" aria-hidden="true"><label>No completar este campo<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
   ${body}
   <div class="cf-final">
     <div class="cf-consent"><input type="checkbox" id="${f('consent')}" name="consent" required aria-describedby="${f('consent')}-err" /><label for="${f('consent')}">Acepto que PRIC HOUSE guarde estos datos para responder mi consulta, según la <a href="/privacidad/">Política de privacidad</a>.</label></div>
     <span class="cf-err" id="${f('consent')}-err" data-err-for="${f('consent')}" aria-live="polite"></span>
-    <div class="cf-actions"><button type="button" class="btn-secondary" data-prev hidden>Volver</button><button type="submit" class="btn-primary">${submit} ${ARROW}</button></div>
-    <p class="cf-note">Registramos tu consulta y te ofrecemos continuarla por WhatsApp.</p>
+    <div class="cf-actions"><button type="submit" class="btn-primary">${submit}</button></div>
   </div>
   <div class="lead-result" role="status" tabindex="-1" hidden></div>
   <noscript><p class="cf-note">Este formulario necesita JavaScript. Escribinos por <a href="${wa('Hola PRIC HOUSE, quiero hacer una consulta.')}">WhatsApp</a> o a ${SITE.email}.</p></noscript>
 </form>`;
 }
 
-export function contactSection({ title, text, form, id = 'contacto' }) {
-  return `<section class="contacto on-dark" id="${id}">
-  <div class="wrap"><div class="contacto-grid">
+export function contactSection({ title, text, form, id = 'contacto', waMsg = 'Hola PRIC HOUSE, quiero hacer una consulta.' }) {
+  return `<section class="contacto" id="${id}">
+  <div class="wrap contacto-grid">
     <div class="contacto-side">
-      ${eyebrow('Contacto')}
       ${head2(title)}
       <p>${text}</p>
-      <div class="contacto-alt">
-        <a href="${wa('Hola PRIC HOUSE, quiero hacer una consulta.')}" target="_blank" rel="noopener">WhatsApp: ${SITE.phone}</a>
+      <div class="contacto-quick">
+        <p>¿Preferís una respuesta rápida?</p>
+        ${waLink(waMsg, 'Escribinos por WhatsApp')}
         <a href="mailto:${SITE.email}">${SITE.email}</a>
-        <span>Córdoba, Argentina — alcance nacional</span>
       </div>
     </div>
     ${form}
-  </div></div>
+  </div>
 </section>`;
 }
 
 // ------------------------------------------------------------ Bloques comunes
-export const faqBlock = (list, title = 'Resolvemos las dudas más frecuentes.') => `<section class="faq" id="faq">
-  <div class="wrap">
-    <div class="section-head">${eyebrow('Preguntas frecuentes')}${head2(title)}</div>
+export const faqBlock = (list, title = 'Preguntas frecuentes') => `<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    ${head2(title)}
     <div class="faq-list">${list.map(([q, a]) => `<details class="faq-item"><summary class="faq-q"><span>${q}</span><span class="plus" aria-hidden="true">+</span></summary><div class="faq-a"><p>${a}</p></div></details>`).join('')}</div>
   </div>
 </section>`;
 
-export const respaldoStrip = () => `<section class="stats" id="respaldo" aria-label="Respaldo empresarial">
-  <div class="wrap">
-    <ul class="stats-grid">
-      <li><b>+20</b><span>años de trayectoria de PRIC Construcciones</span></li>
-      <li><b>Cobertura</b><span>nacional</span></li>
-      <li><b>Traslado</b><span>y montaje coordinado</span></li>
-      <li><b>Proyectos</b><span>a medida</span></li>
-    </ul>
-    <p class="stats-note">PRIC HOUSE es la línea modular respaldada por PRIC Construcciones. Las obras de su portfolio son de PRIC Construcciones, no proyectos de PRIC HOUSE. <a href="${SITE.works}" target="_blank" rel="noopener noreferrer">Ver obras de PRIC Construcciones ↗</a></p>
+export const respaldoStrip = () => `<section class="respaldo-band" id="respaldo" aria-label="Respaldo empresarial">
+  <div class="wrap respaldo-band-grid">
+    <p class="big"><b>+20</b><span>años de trayectoria de PRIC Construcciones</span></p>
+    <div>
+      ${head2('La experiencia de una constructora detrás de cada módulo.')}
+      <ul class="plain-list"><li>Cobertura nacional</li><li>Traslado y montaje coordinado</li><li>Proyectos a medida</li></ul>
+      ${link(SITE.works, 'Obras de PRIC Construcciones', 'target="_blank" rel="noopener noreferrer"')}
+    </div>
   </div>
 </section>`;
 
-export const timeline = (steps, title) => `<section class="proceso" id="proceso">
+export const timeline = (steps, title, note = '') => `<section class="proceso" id="proceso">
   <div class="wrap">
-    <div class="section-head">${eyebrow('Cómo trabajamos')}${head2(title)}</div>
-    <ol class="timeline">${steps.map(([t, d], i) => `<li class="timeline-step"><div class="n">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+    ${head2(title)}
+    <ol class="steps">${steps.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+    ${note ? `<p class="steps-note">${note}</p>` : ''}
   </div>
 </section>`;
 
 export const marquee = () => {
   const set = (hidden) => CLIENTS.map(([file, n]) => `<span class="cliente-item"${hidden ? ' aria-hidden="true"' : ''}><img src="/imagenes/${file}" alt="${hidden ? '' : 'Logo ' + n}" loading="lazy" decoding="async" /></span>`).join('');
-  return `<section class="clientes">
+  return `<section class="clientes" aria-labelledby="clientes-title">
   <div class="wrap">
-    <span class="eyebrow center"><span class="technical-line"></span>Experiencia de PRIC Construcciones</span>
-    <p class="lead">Trayectoria construida junto a clientes exigentes.</p>
-    <div class="marquee" aria-label="Clientes de PRIC Construcciones"><div class="marquee-track">${set(false)}${set(true)}</div></div>
-    <p class="clientes-note">Parte de la cartera de clientes de PRIC Construcciones, la empresa detrás de PRIC HOUSE.</p>
+    <h2 class="clientes-title" id="clientes-title">Clientes de PRIC Construcciones</h2>
+    <div class="marquee"><div class="marquee-track">${set(false)}${set(true)}</div></div>
   </div>
 </section>`;
 };
@@ -214,19 +211,18 @@ export function gallery(items, label) {
     : `<button type="button" class="gallery-zoom" data-zoom="${it.src}" aria-label="Ampliar: ${esc(it.alt)}">${image(it, { sizes: '(max-width:640px) 100vw, 33vw' })}</button>`}${it.caption ? `<figcaption>${it.caption}</figcaption>` : ''}</figure>`).join('')}</div>`;
 }
 
-export const heroPage = ({ meta, title, sub, ctas, img, note }) => `<section class="page-hero on-dark" id="top">
-  <div class="page-hero-media">${img ? image(img, { sizes: '100vw', eager: true }) : ''}</div>
-  <div class="wrap page-hero-content">
-    ${meta ? `<span class="hero-chip">${meta}</span>` : ''}
+// Portada de gran formato. El texto va a un lado; la imagen conserva su luz.
+export const heroPage = ({ title, sub, ctas, img, note, cls = '' }) => `<section class="hero-x ${cls}" id="top">
+  <div class="hero-x-media">${img ? image(img, { sizes: '100vw', eager: true, pos: img.pos }) : ''}</div>
+  <div class="wrap hero-x-content">
     <h1>${title}</h1>
     <p class="sub">${sub}</p>
-    <div class="page-hero-cta">${ctas}</div>
-    ${note ? `<p class="page-hero-note">${note}</p>` : ''}
+    ${ctas ? `<div class="hero-x-cta">${ctas}</div>` : ''}
+    ${note ? `<p class="hero-x-note">${note}</p>` : ''}
   </div>
 </section>`;
 
 export const breadcrumbs = (trail) => `<nav class="crumbs" aria-label="Ruta de navegación"><div class="wrap"><ol>${trail.map(([n, u], i) => `<li>${i === trail.length - 1 ? `<span aria-current="page">${n}</span>` : `<a href="${u}">${n}</a>`}</li>`).join('')}</ol></div></nav>`;
-export const subnav = (links) => `<nav class="subnav" aria-label="Secciones de la página"><div class="wrap">${links.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div></nav>`;
 
 // ----------------------------------------------------------- Datos estructurados
 export const ORG = {
@@ -267,7 +263,7 @@ function header(active, quoteHref) {
   <a class="nav-brand" href="/" aria-label="PRIC HOUSE, inicio"><span class="logo-plate"><img src="/imagenes/opt/logo-pric-house-ui.webp" alt="" width="22" height="26" /></span><span class="brand-text">PRIC HOUSE</span></a>
   <nav class="nav-links" aria-label="Navegación principal">${links}</nav>
   <div class="nav-actions">
-    <a href="${quoteHref}" class="nav-cta">Solicitar cotización</a>
+    <a href="${quoteHref}" class="nav-cta"><span class="long">Solicitar cotización</span><span class="short">Cotizar</span></a>
     <button class="nav-burger" id="navBurger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -276,7 +272,7 @@ function header(active, quoteHref) {
   <div class="mm-panel">
     <div class="mm-head"><span class="mm-title">Menú</span><button class="mm-close" type="button" aria-label="Cerrar menú" data-mclose>✕</button></div>
     <nav class="mm-links" aria-label="Navegación móvil"><a href="/" data-mclose>Inicio</a>${NAV.map((n) => `<a href="${n.href}"${n.id === active ? ' aria-current="page"' : ''} data-mclose>${n.label}</a>`).join('')}</nav>
-    <div class="mm-actions"><a href="${quoteHref}" class="btn-primary btn-block" data-mclose>Solicitar cotización ${ARROW}</a></div>
+    <div class="mm-actions"><a href="${quoteHref}" class="btn-primary btn-block" data-mclose>Solicitar cotización</a></div>
     <div class="mm-foot"><a href="${wa('Hola PRIC HOUSE, quiero hacer una consulta.')}" target="_blank" rel="noopener">WhatsApp: ${SITE.phone}</a><a href="mailto:${SITE.email}">${SITE.email}</a></div>
   </div>
 </div>`;
@@ -307,7 +303,7 @@ const footer = () => `<footer class="on-dark">
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Archivo:wght@500;600&family=Inter:wght@400;500;600&display=swap';
 
-export function page({ path, type, title, description, active, og = 'og-cover.jpg', ogAlt = 'PRIC HOUSE, soluciones modulares', css = [], js = [], trail, ld = [], preload = '', quoteHref = '#contacto', waMessage = 'Hola PRIC HOUSE, quiero recibir información.', bodyClass = '', body, noindex = false, bodyAttrs = '' }) {
+export function page({ path, type, title, description, active, og = 'og-cover.jpg', ogAlt = 'PRIC HOUSE, soluciones modulares', css = [], js = [], trail, ld = [], preload = '', quoteHref = '#contacto', waMessage = 'Hola PRIC HOUSE, quiero recibir información.', bodyClass = '', body, noindex = false, bodyAttrs = '', overlay = false }) {
   const url = SITE.url + path;
   const ogUrl = `${SITE.ogBase}/imagenes/${og}`;
   return `<!DOCTYPE html>
@@ -347,16 +343,15 @@ ${['base', ...css, 'site'].map((c) => `<link rel="stylesheet" href="${ver(`/asse
 <script src="${ver('/assets/js/site.js')}" defer></script>
 ${js.map((s) => `<script src="${ver(s)}" defer></script>`).join('\n')}
 </head>
-<body class="${bodyClass}" ${bodyAttrs}>
+<body class="${bodyClass}" ${overlay ? 'data-overlay ' : ''}${bodyAttrs}>
 ${header(active, quoteHref)}
 <main id="main">
-${trail ? breadcrumbs(trail) : ''}
+${trail && !overlay ? breadcrumbs(trail) : ''}
 ${body}
 </main>
 ${footer()}
 <div class="fab-bar" data-fab>
-  <a class="fab-quote" href="${quoteHref}">Solicitar cotización</a>
-  <a class="fab-wa" href="${esc(wa(waMessage))}" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">${WA_ICON}<span>WhatsApp</span></a>
+  <a class="fab-wa" href="${esc(wa(waMessage))}" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">${WA_ICON}</a>
 </div>
 <button type="button" class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
 </body>

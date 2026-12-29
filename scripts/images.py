@@ -12,6 +12,8 @@ CONVERT = {
     '300 personas.png': ('urbanizaciones/campamento-300-personas.webp', 1536),
     'imagen 2.png': ('urbanizaciones/calle-habitacional.webp', 1536),
     'imagen 3.png': ('urbanizaciones/comedor-campamento.webp', 1536),
+    'imagen 1.png': ('urbanizaciones/implantacion-nocturna.webp', 1536),
+    'reserva-turismo-cordoba-alt.png': ('aplicaciones/turismo-sendero.webp', 1600),
 }
 # imágenes que se sirven con srcset
 RESPONSIVE = [
@@ -27,7 +29,8 @@ RESPONSIVE = [
     'aplicaciones/gastronomia-salon.jpg',
     'urbanizaciones/campamento-50-personas.webp', 'urbanizaciones/campamento-100-personas.webp',
     'urbanizaciones/campamento-300-personas.webp', 'urbanizaciones/calle-habitacional.webp',
-    'urbanizaciones/comedor-campamento.webp',
+    'urbanizaciones/comedor-campamento.webp', 'urbanizaciones/implantacion-nocturna.webp',
+    'aplicaciones/turismo-sendero.webp',
 ]
 WIDTHS = (480, 800)
 

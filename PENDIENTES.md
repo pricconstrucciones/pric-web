@@ -10,12 +10,13 @@ Información que el sitio **no publica** (o que conviene confirmar antes de publ
 | **Registro de consultas** | Formularios listos; sin base ni correo ofrecen WhatsApp | Configurar D1 y, opcionalmente, Resend (`docs/LEADS.md`) |
 | **Política de privacidad** | Se actualizó para el registro de consultas (diciembre de 2026) | **Volver a validar** con el asesor legal y definir plazo de conservación |
 | **Qué incluye el precio** | Se indica que no incluye flete, instalación, bases ni conexiones; impuestos se informan en la propuesta | Confirmación comercial (incluidos IVA, validez y tipo de cambio) |
-| **Fotografías reales** | La galería de Viviendas usa `deluxe-real-frente`, `deluxe-real-taller` e `instalacion-grua-lateral` | Confirmar que son unidades propias y que se pueden publicar |
+| **Fotografías reales** | La galería de Viviendas y las fichas usan `deluxe-real-frente`, `deluxe-real-taller`, `instalacion-grua-lateral` e `instalacion-grua-traslado` (se ve un transporte de terceros) | Confirmar que son unidades propias y que se pueden publicar |
 | **Revestimiento Standard** | Los renders muestran símil madera; las fotos «estándar real» muestran panel blanco | Confirmar cuál corresponde |
 
 ## Imágenes e información faltantes
 
-- Modelos de **74 m²**: no hay ninguna imagen (se muestra un panel gráfico). Exterior de las cuatro configuraciones y SUM.
+- **Renders de 74 m² que faltan** (hoy se muestra una imagen de referencia rotulada; conviene tratarlos como pendientes de aprobación antes de producción): 74 m² Standard, 74 m² Deluxe, 74 m² Standard con galería, 74 m² Deluxe con galería.
+- **Renders propios de SUM**: los ocho usan referencias rotuladas (espacio comercial u operativo, o exterior del sistema con galería).
 - Fotos **interiores** de todos los modelos, **planos** y videos.
 - Dormitorios: confirmados solo en 37 m² Deluxe.
 - Diferencias detalladas Standard vs. Deluxe, ficha técnica (estructura, paneles, piso, instalaciones). `PROPUESTAS-POSLANZAMIENTO.md` menciona paneles de 50 mm y piso SPC en 37 Deluxe: confirmar antes de publicar.

@@ -23,6 +23,12 @@ test('precios comerciales vigentes', () => {
 test('ningún modelo de 74 m² usa imágenes de 37 m²', () => {
   for (const m of [...HOUSES, ...SUMS].filter((m) => m.surface === 74)) assert.equal(m.images.length, 0, m.id);
 });
+test('toda configuración sin render propio muestra una imagen de referencia rotulada', () => {
+  for (const m of [...HOUSES, ...SUMS].filter((m) => !m.images.length)) {
+    assert.ok(m.ref && existsSync(new URL('.' + m.ref.src, root)), m.id);
+    assert.match(m.ref.caption, /[Rr]eferencia/, m.id);
+  }
+});
 test('enlaces, anclas y recursos internos existen', () => {
   const broken = [];
   for (const [page, html] of pages) {

@@ -14,6 +14,12 @@ export const RUBROS = [
     need: ['Poner en marcha un punto gastronómico suele trabarse en la obra: varios gremios, plazos inciertos y un local que no se puede mover si la ubicación no funciona.',
       'Un módulo resuelve la envolvente del local y permite empezar con una superficie acotada, sumar galería para mesas exteriores y ampliar cuando el negocio lo pida.'],
     uses: ['Cafetería', 'Cantina', 'Parador de ruta', 'Barra y atención', 'Salón', 'Depósito', 'Galería o terraza'],
+    layout: 'zonas', zonesTitle: 'El local, pensado desde la mesa.', zones: [
+      ['Atención y barra', 'El primer contacto con quien llega: mostrador, caja y vitrina ordenados para el ritmo del servicio.'],
+      ['Salón', 'Mesas puertas adentro, con la luz de los frentes vidriados de las versiones que los incluyen.'],
+      ['Cocina y depósito', 'Se definen según tu carta: puntos de agua, desagüe y energía antes de instalar.'],
+      ['Galería y exterior', 'Mesas semicubiertas para estirar el salón en temporada.'],
+    ],
     families: ['sum-37-standard', 'sum-37-deluxe-galeria', 'sum-74-standard'],
     advantages: [['Imagen de marca', 'La versión Deluxe y la galería ayudan a que el local se vea como un destino, no como un anexo.'],
       ['Mesas afuera', 'La galería con cubierta suma un área semicubierta de atención sin construir aparte.'],
@@ -36,6 +42,12 @@ export const RUBROS = [
     need: ['Un complejo empieza a facturar cuando abre. La recepción, la cantina y los sanitarios suelen ser la parte más lenta si se hacen con obra tradicional.',
       'Con módulos se arma la infraestructura de apoyo en paralelo a las canchas, y se crece cuando se suman turnos o canchas nuevas.'],
     uses: ['Recepción y turnos', 'Administración', 'Vestuarios', 'Sanitarios', 'Cantina o bar', 'SUM / espacio social', 'Depósito de equipamiento'],
+    layout: 'programa', zonesTitle: 'El programa de un complejo.', zones: [
+      ['Recepción', 'Turnos, cobro y control de acceso a las canchas.'],
+      ['Vestuarios y sanitarios', 'Configuraciones a medida, con las redes definidas de antemano.'],
+      ['Cantina', 'El lugar donde el turno se alarga.'],
+      ['Espacio común', 'SUM para torneos, escuelas y eventos del club.'],
+    ],
     families: ['sum-37-standard', 'sum-37-standard-galeria', 'sum-74-standard'],
     advantages: [['Obra en paralelo', 'La preparación del predio y de las canchas avanza mientras se coordina la unidad.'],
       ['Tercer tiempo', 'La galería suma un lugar para quedarse después del partido.'],
@@ -58,6 +70,11 @@ export const RUBROS = [
     need: ['Un proyecto de alojamiento concentra el riesgo al principio: hay que construir varias unidades antes de saber cómo va a ser la ocupación.',
       'El sistema modular permite empezar con pocas unidades, medir la demanda por temporada y ampliar de a etapas.'],
     uses: ['Cabañas y unidades de alojamiento', 'Recepción', 'Desayunador', 'SUM', 'Sala de degustación', 'Espacios comunes'],
+    layout: 'etapas', zonesTitle: 'Un complejo que crece con la demanda.', zones: [
+      ['Primera temporada', 'Pocas unidades de alojamiento para probar el destino y conocer a tu huésped.'],
+      ['Experiencia', 'Galerías hacia el paisaje, senderos y un espacio común para recibir o desayunar.'],
+      ['Ampliación', 'Nuevas unidades cuando la ocupación lo justifique, sobre un plano pensado desde el inicio.'],
+    ],
     families: ['37-m2-deluxe', '37-m2-deluxe-galeria', 'sum-74-standard'],
     advantages: [['Unidades con dos dormitorios', 'El 37 m² Deluxe suma dos dormitorios, cocina en L y baño completo.'],
       ['Galería para el paisaje', 'La expansión exterior es parte de la experiencia del huésped.'],
@@ -81,6 +98,12 @@ export const RUBROS = [
     need: ['Cuando crece la dotación o se abre un frente de trabajo lejos de la sede, la administración necesita un lugar en semanas de planificación, no un proyecto de ampliación edilicia.',
       'Una unidad modular se instala en el predio propio o del cliente y puede acompañar la operación por etapas.'],
     uses: ['Administración', 'Jefatura de obra', 'Salas de reunión', 'Recepción y control de acceso', 'Capacitación', 'Archivo y pañol'],
+    layout: 'funcional', zonesTitle: 'Un espacio para cada función.', zones: [
+      ['Puestos de trabajo', 'Planta libre que se distribuye según la dotación y los turnos.'],
+      ['Sala de reuniones', 'Un ambiente separado para coordinar, capacitar o recibir.'],
+      ['Jefatura y control', 'Supervisión junto a la operación, con vista al frente de trabajo.'],
+      ['Apoyo', 'Archivo, pañol o recepción, según lo que pida el predio.'],
+    ],
     families: ['sum-37-standard', 'sum-37-deluxe', 'sum-74-standard'],
     advantages: [['Planta libre', 'El salón de espacios múltiples se distribuye según la cantidad de puestos.'],
       ['Junto a la operación', 'El equipo trabaja al lado de la planta, la obra o el yacimiento.'],
@@ -94,10 +117,4 @@ export const RUBROS = [
   },
 ];
 
-// Accesos rápidos de /empresas/
-export const ACCESOS = [
-  ['Gastronomía', '/empresas/gastronomia/'], ['Complejos deportivos', '/empresas/deportes/'], ['Turismo y hotelería', '/empresas/turismo/'],
-  ['Bodegas y viñedos', '/empresas/turismo/#bodegas'], ['Oficinas y administración', '/empresas/oficinas/'],
-  ['Espacios industriales', '/urbanizaciones/'], ['Proyectos a medida', '/empresas/#a-medida'],
-];
 export const PROJECT_TYPES = [...RUBROS.map((r) => r.formType), 'Espacios industriales'];
