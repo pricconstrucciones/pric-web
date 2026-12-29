@@ -1,0 +1,20 @@
+.legal{padding:140px var(--gutter) 90px;}
+.doc{max-width:760px; margin:0 auto;}
+  .eyebrow{display:flex; align-items:center; gap:14px; font-family:var(--font-label); font-size:12px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--copper-2); margin-bottom:18px;}
+  .eyebrow::before{content:''; width:40px; height:1px; background:var(--copper);}
+  h1{font-family:var(--font-display); font-weight:600; font-size:clamp(32px,5vw,48px); line-height:1.08; letter-spacing:-.02em; margin-bottom:12px; text-wrap:balance;}
+  .updated{font-family:var(--font-label); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#5d5f5b; margin-bottom:32px;}
+  h2{font-family:var(--font-display); font-weight:600; font-size:clamp(20px,2.4vw,24px); line-height:1.2; letter-spacing:-.01em; margin:44px 0 12px; padding-top:28px; border-top:1px solid var(--line-on-light);}
+  p, li{color:#3c3f3a;}
+  p{margin-bottom:14px;}
+  ul{margin:0 0 14px 1.2em;}
+  li{margin-bottom:8px; padding-left:4px;}
+  li::marker{color:var(--copper);}
+  strong{color:var(--carbon); font-weight:600;}
+  .nb{white-space:nowrap;}
+  .doc a{color:var(--copper-2); text-underline-offset:3px;}
+  .doc a:hover{color:var(--carbon);}
+
+
+  .doc p,.doc li{color:#3c3f3a;}
+.doc .eyebrow{display:flex; color:#9a4f26;}

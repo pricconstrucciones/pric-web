@@ -1,5 +1,18 @@
 # Cloudflare Pages: el dominio técnico de producción (pric-web.pages.dev) duplica
-# a prichouse.com; se excluye de los buscadores. Las previews (*.pric-web.pages.dev)
-# ya reciben "noindex" automáticamente de Cloudflare.
+# a prichouse.com y las previews no deben indexarse; se excluyen de los buscadores.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# CSS y JS se enlazan con ?v=<hash del contenido>; las imágenes se revalidan una vez por semana.
+/assets/*
+  Cache-Control: public, max-age=86400
+
+/imagenes/*
+  Cache-Control: public, max-age=604800

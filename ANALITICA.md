@@ -19,17 +19,23 @@ Todo vive en un único archivo, `js/analytics.js`, incluido en el `<head>` de ca
 
 Una acción = **un** evento por herramienta. Ningún evento lleva nombre, teléfono, email, ubicación ni el texto del mensaje.
 
-| Evento | Cuándo | Parámetros (GA4) | GA4 | Meta |
-| --- | --- | --- | --- | --- |
-| `generate_lead` | Envío válido de un formulario (abre WhatsApp con el mensaje armado) | `page_type`, `form_id`, y según el formulario: `interest`, `model_interest` + `land_status`, `project_type` | **Evento clave** | `Lead` |
-| `model_inquiry` | «Consultar este modelo» (Civil) / «Consultar configuración» (Empresas) | `page_type`, `model_family`, `model_name`, `value`, `currency`, `cta_location` | **Evento clave** (con valor) | `Lead` con `value` y `currency` |
-| `whatsapp_click` | Cualquier otro enlace a WhatsApp | `page_type`, `cta_location`, `cta_text` | Conversión **secundaria** (observación) | `Contact` |
+| Evento | Cuándo | GA4 | Meta |
+| --- | --- | --- | --- |
+| `model_view` | Se abre la ficha de un modelo | Evento | `ViewContent` |
+| `model_inquiry` | WhatsApp desde un modelo | **Evento clave** | `Contact` (con `value` y `currency`) |
+| `whatsapp_click` | Cualquier otro enlace a WhatsApp | Conversión secundaria | `Contact` |
+| `form_start` | Primera interacción con un formulario | Evento | `FormStart` (personalizado) |
+| `generate_lead` | La consulta quedó **registrada** por el servidor (no en duplicados ni errores) | **Evento clave** | `Lead` |
+| `configurator_start` | Primera elección en el configurador | Evento | `ConfiguratorStart` |
+| `configurator_complete` | Llegada al resumen | Evento | `ConfiguratorComplete` |
+| `brochure_download` | Descarga de material (todavía no hay ninguno) | Evento | `BrochureDownload` |
+| `qualified_lead` | Reservado: nada lo dispara | — | — |
 
-Además, el Pixel registra `PageView` en cada página y `ViewContent` en Civil y en Empresas (solo con consentimiento de Publicidad).
+Parámetros: `page_type`, `model_name`, `model_size`, `model_version`, `has_gallery`, `cta_location`, `business_vertical`, `project_type`, `form_id`, `value`, `currency`. Todo lo demás se descarta. Las etiquetas UTM se conservan durante la visita y se guardan con la consulta.
 
-Un clic en un modelo dispara solo `model_inquiry` (no además `whatsapp_click`). Un formulario inválido no dispara nada.
+**Cambio respecto de la versión anterior:** `model_inquiry` ya no cuenta como `Lead` en Meta (ahora es `Contact`), y `generate_lead` solo se dispara con registro confirmado. Revisar los objetivos de las campañas que optimicen por `Lead`: hasta configurar el registro de consultas (`docs/LEADS.md`) no habrá ningún `Lead`.
 
-`page_type` vale `home`, `civil`, `empresas`, `privacidad` o `404`.
+Además, el Pixel registra `PageView` en cada página y `ViewContent` en las tres verticales (solo con consentimiento de Publicidad).
 
 ## Datos que faltan
 
@@ -45,11 +51,11 @@ Un clic en un modelo dispara solo `model_inquiry` (no además `whatsapp_click`).
 1. Crear la propiedad GA4 y un flujo web para `prichouse.com`; copiar el ID `G-…`.
 2. Crear un contenedor web de GTM para `prichouse.com`; copiar el ID `GTM-…` y pegarlo en `GTM_ID`.
 3. En GTM: **Administrar → Importar contenedor** → `gtm/contenedor-prichouse.json` → *Existente → Default Workspace* → *Combinar → Sobrescribir*.
-4. Editar la variable `Const - GA4 ID` con el ID `G-…`. El contenedor trae la etiqueta de Google, tres etiquetas de evento GA4 (con sus parámetros) y los tres activadores.
+4. Editar la variable `Const - GA4 ID` con el ID `G-…`. El contenedor trae la etiqueta de Google, las etiquetas de evento GA4 (con sus parámetros) y sus activadores.
 5. En **Configuración de la etiqueta** de Google: activar *Consent Mode* (las señales ya las envía el sitio). Las etiquetas de GA4 deben exigir `analytics_storage`.
 6. **Vista previa de GTM** sobre una página de prueba con `?ph-test=1` (por ejemplo `https://desarrollo-claude.pric-web.pages.dev/?ph-test=1`): aceptar las cookies y comprobar que cada acción dispara una sola etiqueta.
 7. Publicar el contenedor.
-8. En GA4, cuando cada evento haya llegado al menos una vez (**Administrar → Eventos**): marcar `generate_lead` y `model_inquiry` como **eventos clave**. `whatsapp_click`: evaluar como conversión secundaria. Registrar `model_name`, `cta_location` y `page_type` como dimensiones personalizadas.
+8. En GA4, cuando cada evento haya llegado al menos una vez (**Administrar → Eventos**): marcar `generate_lead` y `model_inquiry` como **eventos clave** (y registrar también `model_version`, `business_vertical` y `project_type` como dimensiones). `whatsapp_click`: evaluar como conversión secundaria. Registrar `model_name`, `cta_location` y `page_type` como dimensiones personalizadas.
 9. Considerar la medición **activa solo después** de verlo en GA4 → *Informes en tiempo real*, no antes.
 
 ## Validar el Pixel de Meta
@@ -57,14 +63,11 @@ Un clic en un modelo dispara solo `model_inquiry` (no además `whatsapp_click`).
 1. Instalar **Meta Pixel Helper** en Chrome y abrir `https://prichouse.com/` (producción, o una página de prueba con `?ph-test=1`).
 2. Antes de aceptar cookies, el Helper **no debe detectar ningún píxel**.
 3. Aceptar *Publicidad*: debe aparecer el Pixel `1963379867965591` con `PageView`; en Civil y Empresas, también `ViewContent`.
-4. Probar un clic en «Consultar este modelo» (`Lead` con valor), un botón de WhatsApp (`Contact`) y un formulario completo (`Lead`). Cada acción debe verse **una sola vez**.
+4. Probar un clic en «Consultar este modelo» (`Contact` con valor), un botón de WhatsApp (`Contact`) y un formulario registrado (`Lead`). Cada acción debe verse **una sola vez**.
 5. En **Events Manager → Probar eventos** confirmar que llegan y que no figuran duplicados.
-
-## Pruebas automáticas realizadas (en un navegador real, sin enviar datos a terceros)
-
-56 comprobaciones sobre el aviso, el consentimiento y los eventos (Home, Civil, Empresas, Privacidad y 404), entre ellas: ningún pedido a Meta/Google antes de decidir, un evento por acción, ningún dato personal en los eventos, retiro del consentimiento con borrado de cookies, orden de las señales de Consent Mode (`default` → `update` → `gtm.js`) y bloqueo de terceros fuera de `prichouse.com`.
 
 ## Notas
 
-- El formulario no envía datos a un servidor: el contacto real se concreta en WhatsApp. `generate_lead` mide la intención declarada (formulario completo y válido), no un mensaje efectivamente enviado.
-- El Pixel base de Meta es el código oficial; el archivo `pixel-prichouse.html` entregado no se pega en las páginas: su contenido (código base, `ViewContent`, `Contact` y `Lead`) está integrado y condicionado al consentimiento en `js/analytics.js`.
+- Sin consentimiento no se registra ningún evento ni se carga ningún script de terceros.
+- El Pixel base de Meta es el código oficial y está condicionado al consentimiento en `js/analytics.js`.
+- Verificado en local, sin enviar datos a terceros (se revisaron `dataLayer` y las llamadas a `fbq`). Falta verificar en GA4, GTM y Events Manager cuando haya accesos.

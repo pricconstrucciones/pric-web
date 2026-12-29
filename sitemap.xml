@@ -2,18 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://prichouse.com/</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://prichouse.com/civil/</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/civil/comparador/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/civil/configurador/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/civil/modelos/37-m2-standard/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/civil/modelos/37-m2-deluxe/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/civil/modelos/37-m2-standard-galeria/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/civil/modelos/37-m2-deluxe-galeria/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/civil/modelos/74-m2-standard/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/civil/modelos/74-m2-deluxe/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/civil/modelos/74-m2-standard-galeria/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/civil/modelos/74-m2-deluxe-galeria/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://prichouse.com/empresas/</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/empresas/gastronomia/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/empresas/deportes/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/empresas/turismo/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/empresas/oficinas/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://prichouse.com/urbanizaciones/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://prichouse.com/privacidad/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>

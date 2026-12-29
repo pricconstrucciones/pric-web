@@ -12,11 +12,17 @@
    - Los eventos ocurridos antes de decidir sobre las cookies no se registran.
    - Ningún evento lleva datos personales (nombre, teléfono, email, ubicación, mensaje).
 
-   Eventos (sin cambios respecto de la versión anterior)
-     generate_lead   envío válido de un formulario    → GA4 evento clave · Meta Lead
-     model_inquiry   «Consultar este modelo»          → GA4 evento clave · Meta Lead (con valor)
-     whatsapp_click  cualquier otro enlace a WhatsApp → GA4 secundaria   · Meta Contact
-   Detalle de configuración en ANALITICA.md.
+   Eventos (parámetros permitidos en PARAM_KEYS; todo lo demás se descarta)
+     model_view              ficha de un modelo                      → GA4 · Meta ViewContent
+     model_inquiry           clic en WhatsApp desde un modelo        → GA4 · Meta Contact (con valor)
+     whatsapp_click          cualquier otro enlace a WhatsApp        → GA4 · Meta Contact
+     form_start              primera interacción con un formulario   → GA4 · Meta FormStart (personalizado)
+     generate_lead           consulta REGISTRADA por el backend      → GA4 evento clave · Meta Lead
+     brochure_download       descarga de material (cuando exista)    → GA4 · Meta personalizado
+     configurator_start      primera elección en el configurador     → GA4 · Meta personalizado
+     configurator_complete   llegada al resumen del configurador     → GA4 · Meta personalizado
+     qualified_lead          RESERVADO: solo cuando el equipo comercial califique. Ningún código lo dispara.
+   Detalle en ANALITICA.md.
    ========================================================================== */
 (function () {
   'use strict';
@@ -61,27 +67,26 @@
   }
 
   /* --------------------------------- contexto --------------------------------- */
-  function pageType() {
-    var forced = d.documentElement.getAttribute('data-page'); // p. ej. 404.html
-    if (forced) return forced;
+  var PARAM_KEYS = ['page_type', 'model_name', 'model_size', 'model_version', 'has_gallery', 'cta_location', 'business_vertical', 'project_type', 'form_id', 'value', 'currency'];
+  function pageType() { return d.documentElement.getAttribute('data-page') || 'otra'; }
+  function vertical() {
     var p = location.pathname;
-    if (p.indexOf('/civil') === 0) return 'civil';
+    if (p.indexOf('/civil') === 0) return 'viviendas';
     if (p.indexOf('/empresas') === 0) return 'empresas';
-    if (p.indexOf('/privacidad') === 0) return 'privacidad';
-    if (p === '/' || p === '/index.html') return 'home';
-    return 'otra';
+    if (p.indexOf('/urbanizaciones') === 0) return 'urbanizaciones';
+    return 'general';
   }
   // Zona de la página desde donde se hizo clic (nav, footer o id de la sección).
   function ctaLocation(el) {
     if (el.closest('.mobile-menu')) return 'menu_mobile';
-    if (el.closest('nav')) return 'nav';
+    if (el.closest('[data-fab]')) return 'flotante';
+    if (el.closest('.nav')) return 'nav';
     if (el.closest('footer')) return 'footer';
     var sec = el.closest('section[id], section[class]');
     if (!sec) return 'otra';
     return sec.id || sec.className.split(' ')[0];
   }
-  function cleanText(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80); }
-
+  
   /* ---------------------------- Google (GTM → GA4) ---------------------------- */
   function loadGoogle() {
     if (loaded.gtm || !thirdPartyAllowed()) return;
@@ -116,27 +121,26 @@
     /* eslint-enable */
     w.fbq('init', META_PIXEL_ID);
     w.fbq('track', 'PageView');
-    var p = pageType();
-    if (p === 'civil') w.fbq('track', 'ViewContent', { content_name: 'Civil y Turismo', content_category: 'vertical' });
-    else if (p === 'empresas') w.fbq('track', 'ViewContent', { content_name: 'Emprendimientos y Empresas', content_category: 'vertical' });
+    var names = { viviendas: 'Civil y Turismo', empresas: 'Emprendimientos y Empresas', urbanizaciones: 'Urbanizaciones' };
+    if (names[vertical()] && pageType() !== 'modelo') w.fbq('track', 'ViewContent', { content_name: names[vertical()], content_category: 'vertical' });
   }
   function metaTrack(event, data) {
     if (!loaded.meta || typeof w.fbq !== 'function') return;
-    if (event === 'generate_lead') {
-      w.fbq('track', 'Lead', { content_name: data.form_id || 'formulario', content_category: data.page_type });
-    } else if (event === 'model_inquiry') {
-      var lead = { content_name: data.model_name || 'modelo', content_category: data.model_family || '' };
-      if (data.value > 0) { lead.value = data.value; lead.currency = data.currency || 'USD'; }
-      w.fbq('track', 'Lead', lead);
-    } else if (event === 'whatsapp_click') {
-      w.fbq('track', 'Contact', { content_name: 'WhatsApp', content_category: data.cta_location || '' });
-    }
+    var info = { content_name: data.model_name || data.form_id || event, content_category: data.business_vertical };
+    if (data.value > 0) { info.value = data.value; info.currency = data.currency || 'USD'; }
+    var standard = { generate_lead: 'Lead', model_view: 'ViewContent', model_inquiry: 'Contact', whatsapp_click: 'Contact' };
+    var custom = { form_start: 'FormStart', brochure_download: 'BrochureDownload', configurator_start: 'ConfiguratorStart', configurator_complete: 'ConfiguratorComplete', qualified_lead: 'QualifiedLead' };
+    if (standard[event]) w.fbq('track', standard[event], info);
+    else if (custom[event]) w.fbq('trackCustom', custom[event], info);
   }
 
   /* ------------------------- API de eventos (fuente única) ------------------------- */
   w.pricTrack = function (event, params) {
-    var data = { event: event, page_type: pageType() };
-    for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) data[k] = params[k];
+    var given = params || {}, data = { event: event };
+    // Todas las claves van siempre (aunque vacías) para que GTM no arrastre valores del evento anterior.
+    PARAM_KEYS.forEach(function (k) { data[k] = given[k]; });
+    data.page_type = pageType();
+    data.business_vertical = given.business_vertical || vertical();
     if (state.analytics) w.dataLayer.push(data);   // GA4, vía GTM
     if (state.marketing) metaTrack(event, data);   // Meta Pixel
   };
@@ -145,20 +149,20 @@
     var a = e.target.closest && e.target.closest('a');
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    var isWa = href.indexOf('wa.me/') !== -1 || a.hasAttribute('data-wa-link');
-
-    if (a.getAttribute('data-track') === 'model_inquiry') {
-      var value = Number(a.getAttribute('data-model-value'));
-      var params = {
-        model_family: a.getAttribute('data-model-family') || '',
-        model_name: a.getAttribute('data-model-name') || '',
-        cta_location: ctaLocation(a)
-      };
-      if (value > 0) { params.value = value; params.currency = 'USD'; }
-      w.pricTrack('model_inquiry', params);
-      return; // no se cuenta además como whatsapp_click
+    var isModel = a.getAttribute('data-track') === 'model_inquiry';
+    if (!isModel && href.indexOf('wa.me/') === -1) return;
+    var params = { cta_location: ctaLocation(a) };
+    var source = a.hasAttribute('data-model-name') ? a : d.body.hasAttribute('data-model-name') ? d.body : null;
+    if (source) {
+      params.model_name = source.getAttribute('data-model-name');
+      params.model_size = Number(source.getAttribute('data-model-size'));
+      params.model_version = source.getAttribute('data-model-version');
+      params.has_gallery = source.getAttribute('data-has-gallery');
     }
-    if (isWa) w.pricTrack('whatsapp_click', { cta_location: ctaLocation(a), cta_text: cleanText(a) });
+    if (d.body.hasAttribute('data-project-type')) params.project_type = d.body.getAttribute('data-project-type');
+    var value = Number(a.getAttribute('data-model-value'));
+    if (isModel && value > 0) { params.value = value; params.currency = 'USD'; }
+    w.pricTrack(isModel ? 'model_inquiry' : 'whatsapp_click', params);   // una acción = un evento
   }, true);
 
   /* --------------------------- aplicar / retirar consentimiento --------------------------- */
@@ -243,10 +247,11 @@
     d.getElementById('ph-c-analytics').checked = state.analytics;
     d.getElementById('ph-c-marketing').checked = state.marketing;
     box.hidden = false;
+    d.body.classList.add('ph-consent-open');
     if (expanded) { box.classList.add('ph-open'); box.querySelector('.ph-custom').hidden = false; d.getElementById('ph-c-analytics').focus(); }
     else { box.classList.remove('ph-open'); box.querySelector('.ph-custom').hidden = true; }
   }
-  function hide() { if (box) box.hidden = true; }
+  function hide() { if (box) box.hidden = true; d.body.classList.remove('ph-consent-open'); }
 
   // «Configurar cookies» (pie de página): vuelve a abrir las preferencias en cualquier momento.
   d.addEventListener('click', function (e) {

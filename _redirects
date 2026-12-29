@@ -1,5 +1,16 @@
-# /corporativo/ estuvo enlazada desde la home y no tiene página. La vertical pasó a
-# llamarse Urbanizaciones: se redirige (temporal, 302) a las aplicaciones de la home
-# hasta definir su destino. Ver PENDIENTES.md.
-/corporativo   /#experiencia   302
-/corporativo/  /#experiencia   302
+# La vertical Corporativo pasó a llamarse Urbanizaciones y ya tiene página propia.
+/corporativo    /urbanizaciones/   301
+/corporativo/   /urbanizaciones/   301
+
+# Cloudflare sirve la raíz del repositorio: las fuentes, pruebas y notas internas no son páginas del sitio.
+# (El repositorio es público; esto solo evita que se publiquen bajo prichouse.com.)
+/src/*       /   302
+/scripts/*   /   302
+/tests/*     /   302
+/db/*        /   302
+/docs/*      /   302
+/ANALITICA.md                  /   302
+/IMAGE_REQUIREMENTS.md         /   302
+/PENDIENTES.md                 /   302
+/PROPUESTAS-POSLANZAMIENTO.md  /   302
+/README.md                     /   302
